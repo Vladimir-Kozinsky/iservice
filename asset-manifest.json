@@ -1,7 +1,7 @@
 {
   "files": {
-    "main.css": "/iservice/static/css/main.1b70a3ab.css",
-    "main.js": "/iservice/static/js/main.98ac97ad.js",
+    "main.css": "/iservice/static/css/main.cee70e8a.css",
+    "main.js": "/iservice/static/js/main.0e662f63.js",
     "static/js/787.71df535f.chunk.js": "/iservice/static/js/787.71df535f.chunk.js",
     "static/media/logo.png": "/iservice/static/media/logo.e994407464adc23eff78.png",
     "static/media/fail-icon.png": "/iservice/static/media/fail-icon.f93bf84d0dfbcd123e8e.png",
@@ -12,14 +12,15 @@
     "static/media/exel.png": "/iservice/static/media/exel.3ab8b4609834b6c7ee58.png",
     "static/media/bin.png": "/iservice/static/media/bin.7a1c5c975bd5a839a48c.png",
     "static/media/setting_icon.png": "/iservice/static/media/setting_icon.9eec0b5e7cd4eb02833f.png",
+    "static/media/arrow-down.svg": "/iservice/static/media/arrow-down.a391b5f82ff7777697763e684ab778c6.svg",
     "index.html": "/iservice/index.html",
     "static/media/getFetch.cjs": "/iservice/static/media/getFetch.40f37ddea2378391108f.cjs",
-    "main.1b70a3ab.css.map": "/iservice/static/css/main.1b70a3ab.css.map",
-    "main.98ac97ad.js.map": "/iservice/static/js/main.98ac97ad.js.map",
+    "main.cee70e8a.css.map": "/iservice/static/css/main.cee70e8a.css.map",
+    "main.0e662f63.js.map": "/iservice/static/js/main.0e662f63.js.map",
     "787.71df535f.chunk.js.map": "/iservice/static/js/787.71df535f.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.1b70a3ab.css",
-    "static/js/main.98ac97ad.js"
+    "static/css/main.cee70e8a.css",
+    "static/js/main.0e662f63.js"
   ]
 }
