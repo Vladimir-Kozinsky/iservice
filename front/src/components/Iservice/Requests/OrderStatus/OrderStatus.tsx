@@ -1,6 +1,6 @@
 import classNames from "classnames";
 import Button from "../../../../common/buttons/Button";
-import { IOrder } from "../../../../store/reducers/RequestReducer/requestReducerTypes";
+import { CompleteTrackResult, IOrder, TrackResult } from "../../../../store/reducers/RequestReducer/requestReducerTypes";
 import menuIcon from "../../../../assets/img/svg/arrow-down.svg";
 import s from "./OrderStatus.module.scss";
 import { useState } from "react";
@@ -11,10 +11,13 @@ import { Field } from "formik";
 import { IOrderItemType } from "../NewPoForm/OrderItemForm/OrderItemForm";
 import UpdateStatusForm from "./UpdateStatusForm/UpdateStatusForm";
 import settIcon from "../../../../assets/img/png/edit-icon.png";
+import arrovIcon from "../../../../assets/img/svg/arrow-down.svg";
+import updateIcon from "../../../../assets/img/png/update-icon.png";
 import OrderHistory from "./OrderHistory/OrderHistory";
 import { NavLink } from "react-router-dom";
 import PrintPoForm from "../PrintPoForm/PrintPoForm";
-import { acceptOrder, approveOrder, cancelOrder } from "../../../../store/reducers/RequestReducer/RequestReducer";
+import { acceptOrder, approveOrder, cancelOrder, trackingNumber } from "../../../../store/reducers/RequestReducer/RequestReducer";
+import ShipmentInfo from "./ShippmentInfo/ShipmentInfo";
 
 type RequestPropsType = {
     order: IOrder;
@@ -24,6 +27,7 @@ const OrderStatus: React.FC<RequestPropsType> = ({ order }) => {
     const dispatch = useDispatch<AppDispatch>();
     const user = useSelector((state: RootState) => state.auth.user);
     const [isMenu, setIsMenu] = useState<boolean>(false);
+    const [isTrack, setIsTrack] = useState<boolean>(false);
     const [isForm, setIsForm] = useState<boolean>(false);
     const [menu, setMenu] = useState(false);
     const [historyOrder, isHistoryOrder] = useState(false);
@@ -33,16 +37,23 @@ const OrderStatus: React.FC<RequestPropsType> = ({ order }) => {
         setMenu(false);
     }
 
+    const UpdateShippmentDetails = async () => {
+        console.log('update ')
+        if (order.fedexNumber) {
+            await dispatch(trackingNumber({ trackingNumber: order.fedexNumber, poNumber: order.poNumber }))
+        } else {
+            console.log(' no fedex number')
+        }
+    }
+
+
     return (
         <div className={classNames(s.request, (order.status === 'closed') && s.request__dark, (order.status === 'cancelled') && s.request__dark)}>
             {historyOrder && <OrderHistory history={order.statusHistory} isHistoryOrder={isHistoryOrder} />}
             {isForm && <UpdateStatusForm isForm={setIsForm} order={order} />}
             {printForm && <PrintPoForm order={order} handler={setPrintForm} />}
-            {/* <button
-                onClick={() => isMenu ? setIsMenu(false) : setIsMenu(true)}
-                className={s.menu__btn}>
-                <img className={s.menu__btn__img} src={menuIcon} alt="icon" />
-            </button> */}
+
+
             <button className={s.setting__btn} onClick={() => setMenu(true)}>
                 <img className={s.setting__btn__img} src={settIcon} alt="icon" />
             </button>
@@ -114,21 +125,37 @@ const OrderStatus: React.FC<RequestPropsType> = ({ order }) => {
                     </div>
                 </div>
             </div>
-
-
-
             <div className={classNames(s.menu, isMenu ? s.active : null)}>
                 <div className={s.menu__item}>
                     <div className={s.request__status}>
                         <div className={s.request__block__title}><span>Remark:</span> </div>
                         <div className={s.request__status__value}>
-                            {/* <span className={s.status__remark}> */}
-                            <NavLink rel="stylesheet" to={order.statusHistory[order.statusHistory.length - 1].remark}>
+                            <span rel="stylesheet" >
                                 {order.statusHistory[order.statusHistory.length - 1].remark}
-                            </NavLink>
-
-                            {/* </span> */}
+                            </span>
                         </div>
+                    </div>
+
+                    <div className={s.request__container}>
+                        <div className={s.request__block}>
+                            <div className={s.request__block__title}><span>Fedex No.:</span> </div>
+                            <div className={s.request__block__value}><span>{order.fedexNumber}</span></div>
+                        </div>
+                        <div className={s.request__block}>
+                            <div className={s.request__block__title}><span>Est. Date:</span> </div>
+                            <div className={s.request__block__value}><span>Nov 27, 2026</span></div>
+                            <button className={classNames(s.track__botton, isTrack ? s.track__botton__track__active : '')} onClick={() => isTrack ? setIsTrack(false) : setIsTrack(true)} ><img src={arrovIcon} alt="arrow" /></button>
+                            {order.fedexNumber && <button className={s.update__btn} title="Update shipping information" onClick={() => UpdateShippmentDetails()}>
+                                <img className={s.update__btn__img} src={updateIcon} alt="icon" />
+                            </button>}
+                        </div>
+                    </div>
+                    <div className={classNames(s.track, isTrack ? s.track__active : '')} >
+                        {order.shippmentData
+                            && <div>
+                                {order.shippmentData.output.completeTrackResults
+                                    .map((completeTrackResults: CompleteTrackResult) => <ShipmentInfo completeTrackResults={completeTrackResults} />)}
+                            </div>}
                     </div>
                 </div>
                 <div className={classNames(s.item, s.item__title)}>
@@ -159,7 +186,7 @@ const OrderStatus: React.FC<RequestPropsType> = ({ order }) => {
             </div>
 
 
-        </div>
+        </div >
     )
 }
 

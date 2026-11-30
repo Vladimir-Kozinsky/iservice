@@ -1,6 +1,6 @@
 import axios, { AxiosResponse } from "axios";
 import generalAPIData from "./generalData";
-import { IAcceptOrderDto, IApproveOrderDto, ICancelOrderDto, ICreateOrderDto, IGetOrdersDto, IGetPrintOrdersDto, IUpdateOrderStatusDto } from "../store/reducers/RequestReducer/requestReducerTypes";
+import { IAcceptOrderDto, IApproveOrderDto, ICancelOrderDto, ICreateOrderDto, IGetOrdersDto, IGetPrintOrdersDto, ITrackingNumberDto, IUpdateOrderStatusDto } from "../store/reducers/RequestReducer/requestReducerTypes";
 
 const proxy = axios.create({
     withCredentials: true,
@@ -39,6 +39,11 @@ const orderAPI = {
 
     async updateOrderStatus(updateOrderStatusDto: IUpdateOrderStatusDto) {
         const response = await proxy.post('/order/status/update', updateOrderStatusDto);
+        return response;
+    },
+
+    async trackingNumber(trackingNumberDto: ITrackingNumberDto) {
+        const response = await proxy.post('/order/track', trackingNumberDto);
         return response;
     }
 }

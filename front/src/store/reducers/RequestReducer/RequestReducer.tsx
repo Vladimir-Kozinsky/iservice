@@ -3,7 +3,7 @@ import { ITool } from '../../../types/types';
 import storeAPI from '../../../API/storeAPI';
 import { IUsageUnitDto } from '../storeReducer/storeReducerTypes';
 import toolAPI from '../../../API/toolAPI';
-import { IAcceptOrderDto, IApproveOrderDto, IApproveRequest, ICancelOrderDto, ICancelRequestDto, ICreateOrderDto, ICreateRequestDto, IGetOrdersDto, IGetOrdersResponseDto, IGetPrintOrdersDto, IGetRequestsDto, IGetRequestsResponseDto, IOrder, IRequest, IRequestRejectResponse, IRequestState, IUpdateOrderStatusDto } from '../RequestReducer/requestReducerTypes';
+import { IAcceptOrderDto, IApproveOrderDto, IApproveRequest, ICancelOrderDto, ICancelRequestDto, ICreateOrderDto, ICreateRequestDto, IGetOrdersDto, IGetOrdersResponseDto, IGetPrintOrdersDto, IGetRequestsDto, IGetRequestsResponseDto, IOrder, IRequest, IRequestRejectResponse, IRequestState, ITrackingNumberDto, IUpdateOrderStatusDto } from '../RequestReducer/requestReducerTypes';
 import requestAPI from '../../../API/requestAPI';
 import orderAPI from '../../../API/orderAPI';
 
@@ -167,6 +167,14 @@ const requestSlice = createSlice({
         builder.addCase(getPrintOrders.rejected, (state: IRequestState, action: PayloadAction<any>) => {
             //state.errorMessage = action.payload.message;
             state.ordersToPrint = [];
+        })
+
+        builder.addCase(trackingNumber.fulfilled, (state: IRequestState, action: PayloadAction<any>) => {
+            const changedOrderIndex = state.orders.findIndex((order: IOrder) => order._id === action.payload._id)
+            state.orders[changedOrderIndex] = action.payload;
+        })
+        builder.addCase(trackingNumber.rejected, (state: IRequestState, action: PayloadAction<any>) => {
+            state.errorMessage = action.payload.message;
         })
 
     },
@@ -341,6 +349,19 @@ export const getRequests = createAsyncThunk(
 //     }
 // )
 
+
+
+export const trackingNumber = createAsyncThunk(
+    'request/shippment',
+    async (trackingNumber: ITrackingNumberDto, thunkAPI) => {
+        try {
+            const response = await orderAPI.trackingNumber(trackingNumber);
+            return response.data;
+        } catch (error: any) {
+            return thunkAPI.rejectWithValue(error.response.data as IRequestRejectResponse);
+        }
+    }
+)
 
 
 

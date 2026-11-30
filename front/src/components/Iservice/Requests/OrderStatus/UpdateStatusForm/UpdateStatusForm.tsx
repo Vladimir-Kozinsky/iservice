@@ -8,12 +8,14 @@ import Button from "../../../../../common/buttons/Button";
 import { IOrder, IUpdateOrderStatusDto } from "../../../../../store/reducers/RequestReducer/requestReducerTypes";
 import StoreTextArea from "../../../../../common/inputs/StoreTextArea";
 import { updateOrderStatus } from "../../../../../store/reducers/RequestReducer/RequestReducer";
+import Input from "../../../../../common/inputs/Input";
 
 interface IUpdateStatusErrorsDto {
     status?: string;
     remark?: string;
     user?: string;
     poNumber?: string;
+    fedexNumber?: string;
 }
 
 
@@ -35,12 +37,12 @@ const UpdateStatusForm: React.FC<NewRequestFormPropsType> = ({ isForm, order }) 
                 status: '',
                 remark: '',
                 user: '',
+                fedexNumber: '',
             }}
             validate={values => {
                 const errors: IUpdateStatusErrorsDto = {
-
                 };
-
+                if (values.fedexNumber && !/^\d+$/.test(values.fedexNumber)) errors.fedexNumber = 'Only numbers allowed';
                 return errors;
             }}
             onSubmit={(values: IUpdateOrderStatusDto) => {
@@ -48,6 +50,7 @@ const UpdateStatusForm: React.FC<NewRequestFormPropsType> = ({ isForm, order }) 
                     setIsLoader(true);
                     values.poNumber = order.poNumber;
                     values.user = `${user.firstName} ${user.lastName}`;
+                    // console.log(values)
                     await dispatch(updateOrderStatus(values));
                     setIsLoader(false);
                 })()
@@ -78,14 +81,17 @@ const UpdateStatusForm: React.FC<NewRequestFormPropsType> = ({ isForm, order }) 
                                 </div>
 
                                 <div className={s.inputs__block}>
+                                    <label>Fedex Tracking number<span>*</span></label>
+                                    <Field
+                                        placeholder={'Tracking number'} name="fedexNumber" id="fedexNumber" error={errors.fedexNumber} as={Input}
+                                    />
+                                </div>
+
+                                <div className={s.inputs__block}>
                                     <label>Remarks<span>*</span></label>
                                     <Field style={{ width: '400px' }}
                                         placeholder={'Remarks'} name="remark" id="remark" error={errors.remark} as={StoreTextArea} />
-
                                 </div>
-
-
-
                             </div>
 
                         </div>

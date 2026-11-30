@@ -1,0 +1,27 @@
+.result__container {
+    border-radius: 2px;
+}
+.event__container {
+    padding-bottom: 2px;
+    display: flex;
+    gap: 8px;
+    font-size: 12px;
+}
+
+.event__date {
+    flex: 0 0 80px;
+}
+
+.event__location {
+    flex: 0 50px 100px;
+}
+
+.event__desc {
+    flex: 1;
+    min-width: 0;
+}
+
+.event__status {
+    flex: 0 0 60px;
+    font-weight: 600;
+}

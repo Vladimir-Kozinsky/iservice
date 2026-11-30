@@ -45,14 +45,24 @@
     gap: 10px;
 }
 
-.menu__btn {
+.update__btn__img {
+    width: 23px;
+    height: 22px;
+    transition: all 0.3s ease-in-out;
+}
+
+.update__btn {
     position: absolute;
-    right: 5px;
+    right: 25px;
     background: none;
     border: none;
 
     :hover {
         cursor: pointer;
+
+        &.update__btn__img {
+            width: 24px;
+        }
     }
 }
 
@@ -71,6 +81,8 @@
         }
     }
 }
+
+
 
 .setting__btn__img {
     width: 25px;
@@ -233,6 +245,8 @@
     display: flex;
 }
 
+
+
 @media screen and (max-width: 480px) {
     .request {
 
@@ -241,5 +255,34 @@
 
     .item__value__price {
         display: none;
+    }
+}
+
+.track {
+    display: none;
+}
+
+.track__active {
+    display: block;
+
+}
+
+.track__botton__track__active {
+    img {
+        transform: rotate(180deg);
+    }
+}
+
+.track__botton {
+    position: absolute;
+    right: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+
+    img {
+        width: 15px;
+        height: 15px;
+        transition: 0.3s ease-in-out;
     }
 }

@@ -46,11 +46,13 @@ export interface IOrder {
     supplier: string;
     shipAdress: string;
     status: string;
+    fedexNumber: string;
     statusHistory: ISatus[];
     acceptedBy: string;
     acceptedDate: string;
     approvedBy: string;
     approvedDate: string;
+    shippmentData: IShipmentData;
 }
 
 export interface IApproveRequest {
@@ -81,7 +83,15 @@ export interface IUpdateOrderStatusDto {
     status: string;
     remark: string;
     user: string;
+    fedexNumber: string;
 }
+
+export interface ITrackingNumberDto {
+    trackingNumber: string;
+    poNumber: string;
+}
+
+
 
 export interface IRequestRejectResponse {
     statusCode: number;
@@ -169,3 +179,136 @@ export interface IGetOrdersResponseDto {
     currentPage: number;
     orders: IOrder[];
 }
+
+export interface IShipmentData {
+    transactionId: string;
+    output: {
+        completeTrackResults: CompleteTrackResult[];
+    };
+}
+
+export interface CompleteTrackResult {
+    trackingNumber: string;
+    trackResults: TrackResult[];
+}
+
+export interface TrackResult {
+    trackingNumberInfo: TrackingNumberInfo;
+    additionalTrackingInfo: AdditionalTrackingInfo;
+    shipperInformation: PartyInformation;
+    recipientInformation: PartyInformation;
+    latestStatusDetail: LatestStatusDetail;
+    dateAndTimes: DateAndTime[];
+    availableImages: AvailableImage[];
+    specialHandlings: SpecialHandling[];
+    packageDetails: PackageDetails;
+    shipmentDetails: ShipmentDetails;
+    scanEvents: ScanEvent[];
+}
+
+export interface TrackingNumberInfo {
+    trackingNumber: string;
+    trackingNumberUniqueId: string;
+    carrierCode: string;
+}
+
+export interface AdditionalTrackingInfo {
+    nickname: string;
+    packageIdentifiers: PackageIdentifier[];
+    hasAssociatedShipments: boolean;
+}
+
+export interface PackageIdentifier {
+    type: string;
+    values: string[];
+    trackingNumberUniqueId: string;
+    carrierCode: string;
+}
+
+export interface PartyInformation {
+    address: Address;
+}
+
+export interface Address {
+    streetLines?: string[];
+    city: string;
+    stateOrProvinceCode?: string;
+    postalCode?: string;
+    countryCode: string;
+    residential: boolean;
+    countryName: string;
+}
+
+export interface LatestStatusDetail {
+    code: string;
+    derivedCode: string;
+    statusByLocale: string;
+    description: string;
+    scanLocation: Address;
+}
+
+export interface DateAndTime {
+    type:
+    | 'ACTUAL_DELIVERY'
+    | 'ACTUAL_PICKUP'
+    | 'SHIP'
+    | 'ACTUAL_TENDER'
+    | 'ESTIMATED_RETURN_TO_STATION'
+    | string; // string на случай других статусов от FedEx
+    dateTime: string;
+}
+
+export interface AvailableImage {
+    type: string;
+}
+
+export interface SpecialHandling {
+    type: string;
+    description: string;
+    paymentType: string;
+}
+
+export interface PackageDetails {
+    packagingDescription: {
+        type: string;
+        description: string;
+    };
+    sequenceNumber: string;
+    count: string;
+    weightAndDimensions: {
+        weight: Weight[];
+        dimensions: Dimension[];
+    };
+    packageContent: unknown[]; // Можно уточнить тип, если приходят объекты товаров
+}
+
+export interface Weight {
+    value: string;
+    unit: 'KG' | 'LB' | string;
+}
+
+export interface Dimension {
+    length: number;
+    width: number;
+    height: number;
+    units: 'CM' | 'IN' | string;
+}
+
+export interface ShipmentDetails {
+    possessionStatus: boolean;
+    weight: Weight[];
+}
+
+export interface ScanEvent {
+    date: string;
+    eventType: string;
+    eventDescription: string;
+    exceptionCode: string;
+    exceptionDescription: string;
+    scanLocation: Address;
+    locationId: string;
+    locationType: string;
+    derivedStatusCode: string;
+    derivedStatus: string;
+}
+
