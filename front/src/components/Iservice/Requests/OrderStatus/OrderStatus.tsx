@@ -36,6 +36,8 @@ const OrderStatus: React.FC<RequestPropsType> = ({ order }) => {
     const onMouseLeave = () => {
         setMenu(false);
     }
+    
+    const estDate = order.shippmentData ? new Date(order.shippmentData.output.completeTrackResults[0].trackResults[0].dateAndTimes[0].dateTime).toISOString().slice(0, 10) : undefined;
 
     const UpdateShippmentDetails = async () => {
         console.log('update ')
@@ -143,8 +145,8 @@ const OrderStatus: React.FC<RequestPropsType> = ({ order }) => {
                         </div>
                         <div className={s.request__block}>
                             <div className={s.request__block__title}><span>Est. Date:</span> </div>
-                            <div className={s.request__block__value}><span>Nov 27, 2026</span></div>
-                            <button className={classNames(s.track__botton, isTrack ? s.track__botton__track__active : '')} onClick={() => isTrack ? setIsTrack(false) : setIsTrack(true)} ><img src={arrovIcon} alt="arrow" /></button>
+                            <div className={s.request__block__value}><span>{estDate ? estDate : ''}</span></div>
+                            {order.fedexNumber && <button className={classNames(s.track__botton, isTrack ? s.track__botton__track__active : '')} onClick={() => isTrack ? setIsTrack(false) : setIsTrack(true)} ><img src={arrovIcon} alt="arrow" /></button>}
                             {order.fedexNumber && <button className={s.update__btn} title="Update shipping information" onClick={() => UpdateShippmentDetails()}>
                                 <img className={s.update__btn__img} src={updateIcon} alt="icon" />
                             </button>}
