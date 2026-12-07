@@ -34,10 +34,40 @@
 }
 
 .profile__buttons {
-    position: absolute;
-    width: 300px ;
+    width: 300px;
     left: calc(50% - 150px);
     display: flex;
     justify-content: space-between;
     bottom: 20px;
+    margin-top: 40px;
+}
+
+.users {
+    margin-top: 20px;
+}
+
+.users__header {
+    @include blue_text(26px);
+    text-align: center;
+}
+
+.users__buttons {
+    margin-top: 30px;
+}
+
+.users__header {
+    text-align: center;
+}
+
+.users__container {
+    margin-top: 20px;
+    display: flex;
+    gap: 20px;
+    padding-bottom: 10px;
+}
+.user__item {
+    width: 200px;
+}
+.users__titles {
+    font-weight: 600;
 }

@@ -4,8 +4,7 @@ import { IAuthRejectResponse, IAuthState } from './authReducerTypes';
 import userAPI from '../../../API/userAPI';
 import { ISignUpValues } from '../../../components/SignUp/SignUp';
 import jwt_decode from "jwt-decode";
-// import userAPI from '../../API/userAPI';
-// import { IAuthState, IUser } from '../../types/types';
+import { IUser } from '../../../types/types';
 
 const initialState: IAuthState = {
     user: {
@@ -18,8 +17,8 @@ const initialState: IAuthState = {
         isActivated: null
     },
     errorMessage: '',
-
-    isAuth: false
+    isAuth: false,
+    users: [],
 }
 
 const authSlice = createSlice({
@@ -116,6 +115,12 @@ const authSlice = createSlice({
         builder.addCase(refreshToken.rejected, (state: IAuthState, action: PayloadAction<any>) => {
             state.errorMessage = action.payload.message;
         })
+        builder.addCase(getUsers.fulfilled, (state: IAuthState, action: PayloadAction<IUser[]>) => {
+            state.users = action.payload;
+        })
+        builder.addCase(getUsers.rejected, (state: IAuthState, action: PayloadAction<any>) => {
+            state.errorMessage = action.payload.message;
+        })
 
     },
 })
@@ -164,6 +169,20 @@ export const refreshToken = createAsyncThunk(
         try {
             const response = await userAPI.refreshToken();
             return response.data.accessToken;
+        } catch (error) {
+            if (axios.isAxiosError(error)) {
+                return thunkAPI.rejectWithValue(error.response?.statusText)
+            }
+        }
+    }
+)
+
+export const getUsers = createAsyncThunk(
+    'auth/users',
+    async (str: undefined, thunkAPI) => {
+        try {
+            const response = await userAPI.getUsers();
+            return response.data;
         } catch (error) {
             if (axios.isAxiosError(error)) {
                 return thunkAPI.rejectWithValue(error.response?.statusText)

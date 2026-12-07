@@ -30,7 +30,13 @@ const userAPI = {
     async refreshToken() {
         const response = await proxy.get('/auth/refresh');
         return response;
+    },
+
+    async getUsers() {
+        const response = await proxy.get('/auth/users');
+        return response;
     }
+
 
 
 }
