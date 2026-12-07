@@ -46,7 +46,7 @@ const Store: React.FC = () => {
     const [selectedLocations, setSelectedLocations] = useState<string[]>(['Sharjah', 'Manas', 'Aqaba', 'Ras-Al-Khaima', 'Ajman', 'Shop', '7Q-ASC']);
     const [exel, setExel] = useState<boolean>(false);
 
-   
+
 
     interface IOption {
         value: string | null;
@@ -81,6 +81,7 @@ const Store: React.FC = () => {
         { value: 'Ajman', label: 'Ajman' },
         { value: 'Shop', label: 'Shop' },
         { value: '7Q-ASC', label: '7Q-ASC' },
+        { value: 'Unserviceable', label: 'Unserviceable' },
     ]
 
     const titles = () => titlesArr.map((title) => {
@@ -95,30 +96,42 @@ const Store: React.FC = () => {
 
     const changePage = async (page: number) => {
         setIsLoader(true);
-        await dispatch(getUnits({ page: page, searchText: search, locationFilter: selectedLocations, unitsAtPage: 20 }));
+        await dispatch(getUnits({ page: page, searchText: search, locationFilter: selectedLocations, unitsAtPage: 30 }));
         setIsLoader(false);
     }
 
     const inputOnChange = async (event: React.ChangeEvent<HTMLInputElement>) => {
         const value = event.target.value;
         setSearch(value);
-        await dispatch(getUnits({ page: 1, unitsAtPage: 20, searchText: value, locationFilter: selectedLocations }));
+        await dispatch(getUnits({ page: 1, unitsAtPage: 30, searchText: value, locationFilter: selectedLocations }));
     }
 
     const findHandler = async () => {
-        await dispatch(getUnits({ page: 1, unitsAtPage: 20, searchText: search, locationFilter: selectedLocations }));
+        await dispatch(getUnits({ page: 1, unitsAtPage: 30, searchText: search, locationFilter: selectedLocations }));
     }
 
     const onChangeLocation = async (newValue: any, actionMeta: ActionMeta<IOption>) => {
         let filterArr = newValue.map((item: any) => item.value);
+        let filter: any = [];
+
         filterArr.forEach((element: string) => {
             if (element === 'All') {
-                filterArr = ['Sharjah', 'Manas', 'Aqaba', '7Q-ASC']
+                const all = ['Sharjah', 'Manas', 'Aqaba', 'Ras-Al-Khaima', 'Ajman', 'Shop', '7Q-ASC', 'EX-37017']
+                for (let index = 0; index < all.length; index++) {
+                    const element = all[index];
+                    if (element !== 'All') {
+                        filter.push(element)
+                    }
+                }
+            } else {
+                filter.push(element)
             }
         });
-        setSelectedLocations(filterArr);
+
+
+        setSelectedLocations(filter);
         setIsLoader(true);
-        await dispatch(getUnits({ page: 1, unitsAtPage: 20, searchText: search, locationFilter: filterArr }));
+        await dispatch(getUnits({ page: 1, unitsAtPage: 30, searchText: search, locationFilter: filter }));
         setIsLoader(false);
     }
 
@@ -144,7 +157,7 @@ const Store: React.FC = () => {
     )
 
     useEffect(() => {
-        dispatch(getUnits({ page: 1, unitsAtPage: 20, locationFilter: selectedLocations }));
+        dispatch(getUnits({ page: 1, unitsAtPage: 30, locationFilter: selectedLocations }));
     }, [])
 
     return (
@@ -159,7 +172,7 @@ const Store: React.FC = () => {
                 <img className={s.search__icon} onClick={findHandler} src={magnifIcon} alt="maginf__icon" />
                 <Input onChange={inputOnChange} className={s.search__input} placeholder="Find" />
                 <div className={s.filter}>
-                    <span>Location</span>
+                    <span>Filter</span>
                     <Select
                         onChange={onChangeLocation}
                         styles={customStyles}
@@ -183,7 +196,7 @@ const Store: React.FC = () => {
             {printUnits && <PrintUnitForm isPrintForm={setPrintUnits} searchText={search} locationFilter={selectedLocations} ref={componentRef} />}
             <div className={s.store__buttons} >
                 {/* <Button text="Back" btnType="button" color="white" handler={() => navigate('/p')} /> */}
-                
+
                 <Button text="Add" btnType="button" color="green" handler={() => setNewForm(true)} />
                 <Button text="Export" btnType="button" color="green" handler={() => setPrintUnits(true)} />
             </div>
