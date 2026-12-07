@@ -9,7 +9,7 @@ import StoreInput from "../../../../common/inputs/StoreInput";
 import StoreTextArea from "../../../../common/inputs/StoreTextArea";
 import classNames from "classnames";
 import { IUnit } from "../../../../types/types";
-import { updateUnit } from "../../../../store/reducers/storeReducer/storeReducer";
+import { splitUnit, updateUnit } from "../../../../store/reducers/storeReducer/storeReducer";
 
 type NewUnitFormPropsType = {
     isUsageUnit: (unit: null | IUnit) => void;
@@ -29,6 +29,9 @@ const SplitUnitForm: React.FC<NewUnitFormPropsType> = ({ unit, isUsageUnit }) =>
                 quantity: unit.quantity,
                 splitQuantity: 0,
                 splitLocation: '',
+                rack: '',
+                shelf: '',
+                remarks: '',
             }}
             validate={values => {
                 interface ISplitUnitErrorsDto {
@@ -49,7 +52,7 @@ const SplitUnitForm: React.FC<NewUnitFormPropsType> = ({ unit, isUsageUnit }) =>
                     values._id = unit._id
                     setIsLoader(true);
                     console.log(values);
-                    //await dispatch(updateUnit(values));
+                    await dispatch(splitUnit(values));
                     setIsLoader(false);
                 })()
             }}
@@ -120,7 +123,7 @@ const SplitUnitForm: React.FC<NewUnitFormPropsType> = ({ unit, isUsageUnit }) =>
                                 </div>
                                 <div className={s.inputs__block}>
                                     <label>Split Qty.<span>*</span></label>
-                                    <Field className={s.inputs__block__number} type="number" id="splitQuantity" name="splitQuantity"
+                                    <Field className={s.inputs__block__number} type="number" id="splitQuantity" name="splitQuantity" min="1"
                                         error={errors.splitQuantity} as={StoreInput} />
                                 </div>
 
@@ -130,6 +133,49 @@ const SplitUnitForm: React.FC<NewUnitFormPropsType> = ({ unit, isUsageUnit }) =>
                                     <label>EA/Pack</label>
                                     <span>{unit.eapack}</span>
                                 </div>
+                            </div>
+                            <div className={s.inputs}>
+                                <div className={s.inputs__block}>
+                                    <label>Rack</label>
+                                    <Field className={classNames(s.inputs__block__select, errors.rack && s.error)} type="text" id="rack" name="rack"
+                                        error={errors.rack} as="select">
+                                        <option value="">No value</option>
+                                        <option value="1">1</option>
+                                        <option value="2">2</option>
+                                        <option value="3">3</option>
+                                        <option value="4">4</option>
+                                        <option value="5">5</option>
+                                        <option value="6">6</option>
+                                        <option value="7">7</option>
+                                        <option value="8">8</option>
+                                        <option value="9">9</option>
+                                        <option value="10">10</option>
+                                    </Field>
+                                </div>
+                                <div className={s.inputs__block}>
+                                    <label>Shelf</label>
+                                    <Field className={classNames(s.inputs__block__select, errors.shelf && s.error)} type="text" id="shelf" name="shelf"
+                                        error={errors.shelf} as="select">
+                                        <option value="">No value</option>
+                                        <option value="1">1</option>
+                                        <option value="2">2</option>
+                                        <option value="3">3</option>
+                                        <option value="4">4</option>
+                                        <option value="5">5</option>
+                                        <option value="6">6</option>
+                                        <option value="7">7</option>
+                                        <option value="8">8</option>
+                                        <option value="9">9</option>
+                                        <option value="10">10</option>
+                                    </Field>
+                                </div>
+                            </div>
+
+
+                            <div className={s.textAreas__block}>
+                                <label>Remarks<span></span></label>
+                                <Field type="text" id="remarks" name="remarks"
+                                    placeholder="Remarks" error={errors.remarks} as={StoreTextArea} />
                             </div>
 
                         </div>

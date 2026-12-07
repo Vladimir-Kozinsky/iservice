@@ -16,7 +16,7 @@
     left: 50%;
     transform: translate(-50%, -50%);
     z-index: 20;
-    width: 350px;
+    width: 450px;
     border: 1px #2e6497 solid;
     background-color: white;
     border-radius: 10px;
@@ -45,6 +45,7 @@
 .inputs__block {
     display: flex;
     flex-direction: column;
+    min-width: 100px;
 }
 
 .inputs__block__select {
@@ -80,7 +81,7 @@
 }
 
 .inputs__block__number {
-    width: 50px;
+    width: 120px;
     padding: 0px 5px;
     height: 25px;
     border: #0A2640 2px solid;

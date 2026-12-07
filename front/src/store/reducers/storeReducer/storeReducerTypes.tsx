@@ -87,6 +87,9 @@ export interface ISplitUnitDto {
     quantity: number;
     splitQuantity: number;
     splitLocation: string;
+    rack: string;
+    shelf: string;
+    remarks: string;
 }
 
 export interface IDeleteUnitDto {
@@ -111,4 +114,9 @@ export interface IGetUnitsResponseDto {
     totalPages: number;
     currentPage: number;
     units: IUnit[];
+}
+
+export interface ISplitUnitResponseDto {
+    updatedUnit: IUnit;
+    newUnit: IUnit;
 }

@@ -1,5 +1,5 @@
 import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit'
-import { IChangeUnitDto, ICreateUnitDto, IDeleteUnitDto, IGetPrintUnitsDto, IGetUnitsDto, IGetUnitsResponseDto, ISplitUnitDto, IStoreState, IUnitRejectResponse, IUsageUnitDto } from './storeReducerTypes';
+import { IChangeUnitDto, ICreateUnitDto, IDeleteUnitDto, IGetPrintUnitsDto, IGetUnitsDto, IGetUnitsResponseDto, ISplitUnitDto, ISplitUnitResponseDto, IStoreState, IUnitRejectResponse, IUsageUnitDto } from './storeReducerTypes';
 import { IUnit } from '../../../types/types';
 import storeAPI from '../../../API/storeAPI';
 
@@ -97,10 +97,11 @@ const storeSlice = createSlice({
         builder.addCase(updateUnit.rejected, (state: IStoreState, action: PayloadAction<any>) => {
             state.errorMessage = action.payload.message;
         })
-        
-        builder.addCase(splitUnit.fulfilled, (state: IStoreState, action: PayloadAction<IUnit>) => {
-            const changedUnitIndex = state.units.findIndex((unit: IUnit) => unit._id === action.payload._id)
-            state.units[changedUnitIndex] = action.payload;
+
+        builder.addCase(splitUnit.fulfilled, (state: IStoreState, action: PayloadAction<ISplitUnitResponseDto>) => {
+            const changedUnitIndex = state.units.findIndex((unit: IUnit) => unit._id === action.payload.updatedUnit._id)
+            state.units[changedUnitIndex] = action.payload.updatedUnit;
+            state.units.push(action.payload.newUnit);
             state.successMessage = "Unit successfully splited";
         })
         builder.addCase(splitUnit.rejected, (state: IStoreState, action: PayloadAction<any>) => {
