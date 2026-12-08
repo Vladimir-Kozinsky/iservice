@@ -33,6 +33,7 @@ const Header = ({ theme }: HeaderProps) => {
                     <nav className={classNames(s.headerMain__nav, isMenu && s.active)}>
                         <ul>
                             <li><NavLink className={classNames(s.headerMain__nav__link, s.headerMain__nav__profile)} to="profile">Profile</NavLink></li>
+                            <li><NavLink className={s.headerMain__nav__link} to="fleet">Fleet</NavLink></li>
                             <li><NavLink className={s.headerMain__nav__link} to="/">Store</NavLink></li>
                             <li><NavLink className={s.headerMain__nav__link} to="tools">Tools</NavLink></li>
                             <li><NavLink className={s.headerMain__nav__link} to="requests">Requests</NavLink></li>

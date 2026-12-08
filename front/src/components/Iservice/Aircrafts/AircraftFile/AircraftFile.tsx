@@ -138,9 +138,10 @@ const AircraftFile = () => {
     }, [])
     return (
         <div className={s.aircraftFile} >
-            <h1 className={s.aircraftFile__header} >AIRCRAFT DATA SHEET {aircraft.msn}</h1>
+
             <div className={s.aircraftFile__container} >
                 <div ref={componentRef} className={s.info__container}>
+                    <h1 className={s.aircraftFile__header} >AIRCRAFT DATA SHEET {aircraft.msn}</h1>
                     <div className={s.info}>
                         <div className={s.data__section}>
                             <div className={s.data__section__block} >

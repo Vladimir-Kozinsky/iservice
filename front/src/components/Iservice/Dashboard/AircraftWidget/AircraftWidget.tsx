@@ -35,7 +35,7 @@ const AircraftWidget: React.FC<AircraftWidgetProps> = ({ aircraft }) => {
         aircraft.lgs.forEach(async (gearId: string) => {
             await dispatch(getGear(gearId))
         })
-        navigate(`/i-service/aircraft/${aircraft.msn}`);
+        navigate(`/fleet/aircraft/${aircraft.msn}`);
     }
 
     const cutData = (str: string | undefined | null) => {

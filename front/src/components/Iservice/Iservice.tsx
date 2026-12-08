@@ -10,6 +10,21 @@ import SignUp from "../SignUp/SignUp";
 import Store from "./Store/Store";
 import Tools from "./Tool/Tools";
 import Requests from "./Requests/Requests";
+import Dashboard from "./Dashboard/Dashboard";
+import Aircrafts from "./Aircrafts/Aircrafts";
+import NewAircraftForm from "./Aircrafts/NewAircraftForm/NewAircraftForm";
+import AircraftFile from "./Aircrafts/AircraftFile/AircraftFile";
+import Legs from "./Aircrafts/Legs/Legs";
+import NewLimit from "./Aircrafts/AircraftFile/NewLimit/NewLimit";
+import DelLimit from "./Aircrafts/AircraftFile/DelLimit/DelLimit";
+import InstallEngine from "./Aircrafts/AircraftFile/InstallEngine/InstallEngine";
+import RemoveEngine from "./Aircrafts/AircraftFile/RemoveEngine/RemoveEngine";
+import InstallApu from "./Aircrafts/AircraftFile/InstallApu/InstallApu";
+import RemoveApu from "./Aircrafts/AircraftFile/RemoveApu/RemoveApu";
+import InstallGear from "./Aircrafts/AircraftFile/InstallGear/InstallGear";
+import RemoveGear from "./Aircrafts/AircraftFile/RemoveGear/RemoveGear";
+import NewLeg from "./Aircrafts/Legs/NewLeg/NewLeg";
+import PrintLegs from "./Aircrafts/Legs/PrintLegs/PrintLegs";
 
 
 const Iservice: React.FC = () => {
@@ -45,23 +60,23 @@ const Iservice: React.FC = () => {
                 <Routes>
                     <Route path="profile" element={<Profile />} />
                     {/* <Route path="signup" element={<SignUp />} /> */}
-                    {/* <Route path="/" element={<Dashboard />} /> */}
-                    {/* <Route path="aircrafts" element={<Aircrafts />} />
-                    <Route path="aircrafts/new-aircraft" element={<NewAircraftForm />} />
-                    <Route path="aircraft/:aircraftId" element={<AircraftFile />} />
-                    <Route path="aircraft/:aircraftId/legs" element={<Legs />} />
-                    <Route path="aircraft/:aircraftId/limit" element={<NewLimit />} />
-                    <Route path="aircraft/:aircraftId/limit/del" element={<DelLimit />} />
-                    <Route path="aircraft/:aircraftId/engine/install" element={<InstallEngine />} />
-                    <Route path="aircraft/:aircraftId/engine/remove" element={<RemoveEngine />} />
-                    <Route path="aircraft/:aircraftId/apu/install" element={<InstallApu />} />
-                    <Route path="aircraft/:aircraftId/apu/remove" element={<RemoveApu />} />
-                    <Route path="aircraft/:aircraftId/lg/install" element={<InstallGear />} />
-                    <Route path="aircraft/:aircraftId/lg/remove" element={<RemoveGear />} />
-                    <Route path="aircraft/:aircraftId/legs/create" element={<NewLeg />} />
-                    <Route path="aircraft/:aircraftId/legs/print" element={<PrintLegs />} />
+                    <Route path="fleet" element={<Dashboard />} />
+                    <Route path="fleet/aircrafts" element={<Aircrafts />} />
+                    <Route path="fleet/aircrafts/new-aircraft" element={<NewAircraftForm />} />
+                    <Route path="fleet/aircraft/:aircraftId" element={<AircraftFile />} />
+                    <Route path="fleet/aircraft/:aircraftId/legs" element={<Legs />} />
+                    <Route path="fleet/aircraft/:aircraftId/limit" element={<NewLimit />} />
+                    <Route path="fleet/aircraft/:aircraftId/limit/del" element={<DelLimit />} />
+                    <Route path="fleet/aircraft/:aircraftId/engine/install" element={<InstallEngine />} />
+                    <Route path="fleet/aircraft/:aircraftId/engine/remove" element={<RemoveEngine />} />
+                    <Route path="fleet/aircraft/:aircraftId/apu/install" element={<InstallApu />} />
+                    <Route path="fleet/aircraft/:aircraftId/apu/remove" element={<RemoveApu />} />
+                    <Route path="fleet/aircraft/:aircraftId/lg/install" element={<InstallGear />} />
+                    <Route path="fleet/aircraft/:aircraftId/lg/remove" element={<RemoveGear />} />
+                    <Route path="fleet/aircraft/:aircraftId/legs/create" element={<NewLeg />} />
+                    <Route path="fleet/aircraft/:aircraftId/legs/print" element={<PrintLegs />} />
 
-                    <Route path="engines" element={<Engines />} />
+                    {/* <Route path="engines" element={<Engines />} />
                     <Route path="engines/new-engine" element={<NewEngineForm />} />
                     <Route path="engine/:engineId" element={<EngineFile />} />
                     <Route path="engine/:engineId/limit" element={<NewEngineLimit />} />
@@ -78,7 +93,7 @@ const Iservice: React.FC = () => {
                     <Route path="gears/new-gear" element={<NewGearForm />} />
                     <Route path="gear/:gearId" element={<GearFile />} />
                     <Route path="gear/:gearId/limit" element={<NewGearLimit />} /> */}
-                
+
                     <Route path="/" element={<Store />} />
                     <Route path="requests" element={<Requests />} />
                     <Route path="tools" element={<Tools />} />
