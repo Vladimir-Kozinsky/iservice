@@ -7,7 +7,7 @@ import { useDispatch, useSelector } from "react-redux";
 import Title from "../../../common/title/Title";
 import Input from "../../../common/inputs/Input";
 import magnifIcon from "../../../assets/img/png/magnif__icon.png";
-import { getUnits } from "../../../store/reducers/storeReducer/storeReducer";
+import { getUnits, trackAircraft } from "../../../store/reducers/storeReducer/storeReducer";
 import { IUnit } from "../../../types/types";
 import NewUnitForm from "./NewUnitForm/NewUnitForm";
 import EditUnitForm from "./EditUnitForm/EditUnitForm";

@@ -45,6 +45,11 @@ const storeAPI = {
         const response = await proxy.post('/unit/print', getPrintUnitsDto);
         return response;
     },
+
+    async trackAircraft() {
+        const response = await proxy.get('/unit/track');
+        return response;
+    },
     // async getPrintLegs(getPrintLegsDto: IGetPrintLegsDto) {
     //     const response = await proxy.get('/leg/legs/print', {params: getPrintLegsDto});
     //     return response;

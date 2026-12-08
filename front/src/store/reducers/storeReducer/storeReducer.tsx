@@ -1,5 +1,5 @@
 import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit'
-import { IChangeUnitDto, ICreateUnitDto, IDeleteUnitDto, IGetPrintUnitsDto, IGetUnitsDto, IGetUnitsResponseDto, ISplitUnitDto, ISplitUnitResponseDto, IStoreState, IUnitRejectResponse, IUsageUnitDto } from './storeReducerTypes';
+import { IAircraftTrack, IChangeUnitDto, ICreateUnitDto, IDeleteUnitDto, IGetPrintUnitsDto, IGetUnitsDto, IGetUnitsResponseDto, ISplitUnitDto, ISplitUnitResponseDto, IStoreState, IUnitRejectResponse, IUsageUnitDto } from './storeReducerTypes';
 import { IUnit } from '../../../types/types';
 import storeAPI from '../../../API/storeAPI';
 
@@ -29,6 +29,7 @@ const initialState: IStoreState = {
     currentPage: null,
     errorMessage: null,
     successMessage: null,
+    track: []
 }
 
 const storeSlice = createSlice({
@@ -105,6 +106,14 @@ const storeSlice = createSlice({
             state.successMessage = "Unit successfully splited";
         })
         builder.addCase(splitUnit.rejected, (state: IStoreState, action: PayloadAction<any>) => {
+            state.errorMessage = action.payload.message;
+        })
+
+        builder.addCase(trackAircraft.fulfilled, (state: IStoreState, action: PayloadAction<IAircraftTrack[]>) => {
+            state.track = action.payload;
+            console.log(action.payload);
+        })
+        builder.addCase(trackAircraft.rejected, (state: IStoreState, action: PayloadAction<any>) => {
             state.errorMessage = action.payload.message;
         })
     },
@@ -187,6 +196,18 @@ export const splitUnit = createAsyncThunk(
     async (splitUnitDto: ISplitUnitDto, thunkAPI) => {
         try {
             const response = await storeAPI.splitUnit(splitUnitDto);
+            return response.data;
+        } catch (error: any) {
+            return thunkAPI.rejectWithValue(error.response.data as IUnitRejectResponse);
+        }
+    }
+)
+
+export const trackAircraft = createAsyncThunk(
+    'unit/track',
+    async (str: undefined, thunkAPI) => {
+        try {
+            const response = await storeAPI.trackAircraft();
             return response.data;
         } catch (error: any) {
             return thunkAPI.rejectWithValue(error.response.data as IUnitRejectResponse);
