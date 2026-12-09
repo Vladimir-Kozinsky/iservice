@@ -21,6 +21,7 @@ const App: React.FC = () => {
   useEffect(() => {
     dispatch(refreshToken())
   })
+
   const [path, setPath] = useState<string>();
 
   const checkPath = (path: string) => {
@@ -28,6 +29,7 @@ const App: React.FC = () => {
     setPath(pathArr[1])
   }
   useEffect(() => {
+
     checkPath(location.pathname)
   }, [location.pathname])
 
@@ -52,7 +54,7 @@ const App: React.FC = () => {
             {/* <Route path="fleet" element={<Fleet />} /> */}
             <Route path="*" element={<Iservice />} />
             <Route path="signup" element={<SignUp />} />
-            
+
           </Routes>
         </CSSTransition>
       </TransitionGroup>

@@ -8,9 +8,10 @@ import live from './../../assets/img/png/live-icon.png';
 import { signOut } from '../../store/reducers/authReducer/authReducer';
 import { NavLink } from 'react-router-dom';
 import classNames from 'classnames';
-import { useEffect, useState } from 'react';
-import { trackAircraft } from '../../store/reducers/storeReducer/storeReducer';
+import { memo, useEffect, useState } from 'react';
+import { clearTracking, trackAircraft } from '../../store/reducers/storeReducer/storeReducer';
 import { IAircraftTrack } from '../../store/reducers/storeReducer/storeReducerTypes';
+import Switch from "react-switch"
 
 type HeaderProps = {
     theme?: string
@@ -21,15 +22,46 @@ const Header = ({ theme }: HeaderProps) => {
     const user = useSelector((state: RootState) => state.auth.user);
     const trackData = useSelector((state: RootState) => state.store.track);
     const dispatch = useDispatch<AppDispatch>();
+    const [checked, setChecked] = useState(false);
+    const [trackLiveAircraft, setTrackLiveAircraft] = useState(false);
+
     const logout = () => {
         dispatch(signOut());
     }
     const color = theme === "white" ? "white" : "white__dark"
+    const handleChange = (nextChecked: boolean) => {
+        setChecked(nextChecked)
+        setTrackLiveAircraft(nextChecked);
+
+        if (nextChecked) {
+            dispatch(trackAircraft());
+        } else {
+            dispatch(clearTracking())
+        }
+    };
+    const track = () => {
+
+    }
 
     useEffect(() => {
-        dispatch(trackAircraft())
-    }, [])
+        dispatch(clearTracking())
+    }, []);
 
+    const activeFlight = trackData[0]?.flight;
+
+    useEffect(() => {
+
+        if (!trackLiveAircraft) return;
+
+        const intervalId = setInterval(() => {
+            // Запрашиваем обновление только если пользователь смотрит страницу
+            if (document.visibilityState === 'visible') {
+                dispatch(trackAircraft()); // передайте нужный аргумент в thunk
+            }
+        }, 60000); // 60 000 мс = 1 минута
+
+        return () => clearInterval(intervalId); // Очистка при размонтировании или остановке трекинга
+    }, [dispatch]);
 
     return (
         <div className={s.header}>
@@ -56,7 +88,27 @@ const Header = ({ theme }: HeaderProps) => {
                     </div>
                 </div>
 
-               { trackData.length > 0  && <Flight flight={trackData} />}
+                {trackData.length > 0 && <Flight flight={trackData} />}
+                <div className={s.switch__container}>
+                    <div>Fleet</div>
+                    <div>
+                        <Switch
+                            //className={s.headerMain__switch__label}
+                            onChange={handleChange}
+                            checked={checked}
+                            height={8}
+                            width={26}
+                            handleDiameter={15}
+                            uncheckedIcon={false}
+                            checkedIcon={false}
+                            offHandleColor={'#888'}
+                            onHandleColor={'#305b9b'} // '#888'
+                            offColor={'#888'}
+                            onColor={'#638dca'}
+                        />
+                    </div>
+
+                </div>
 
 
                 <div className={s.profile__wrapper}>
@@ -76,7 +128,7 @@ const Header = ({ theme }: HeaderProps) => {
     )
 }
 
-export default Header;
+export default memo(Header);
 
 type FlightProps = {
     flight: IAircraftTrack[]
@@ -88,14 +140,14 @@ const Flight: React.FC<FlightProps> = ({ flight }) => {
         <div className={s.tracker__wrapper}>
             <div className={s.flight}>
                 <div className={s.aircraft__icon}><img src={live} alt="icon" /></div>
-                <span className={s.flight__number}>{flight[0]?.flight_number}</span>
-                <span className={s.route}>{flight[0]?.dep_icao} - {flight[0]?.arr_icao}</span>
+                <span className={s.flight__number}>{flight[0]?.flight}</span>
+                <span className={s.route}>{flight[0]?.orig_icao} - {flight[0]?.dest_icao}</span>
             </div>
             <div className={s.flight}>
-                <span className={s.flight__reg}>{flight[0]?.aircraft_icao}</span>
-                <span>{flight[0]?.reg_number}</span>
-                <span>{flight[0]?.alt} m</span>
-                <span>{flight[0]?.speed} km/h</span>
+                <span className={s.flight__reg}>{flight[0]?.type}</span>
+                <span>{flight[0]?.reg}</span>
+                <span>{flight[0]?.alt} ft</span>
+                <span>{flight[0]?.gspeed} kts</span>
 
             </div>
         </div>

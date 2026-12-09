@@ -43,6 +43,10 @@ const storeSlice = createSlice({
 
         clearStoreErrorMessage(state: IStoreState) {
             state.errorMessage = null;
+        },
+
+        clearTracking(state: IStoreState) {
+            state.track = [];
         }
     },
     extraReducers: (builder) => {
@@ -115,6 +119,7 @@ const storeSlice = createSlice({
         })
         builder.addCase(trackAircraft.rejected, (state: IStoreState, action: PayloadAction<any>) => {
             state.errorMessage = action.payload.message;
+            state.track = [];
         })
     },
 })
@@ -215,6 +220,6 @@ export const trackAircraft = createAsyncThunk(
     }
 )
 
-export const { clearStoreSuccessMessage, clearStoreErrorMessage } = storeSlice.actions
+export const { clearStoreSuccessMessage, clearStoreErrorMessage, clearTracking } = storeSlice.actions
 
 export default storeSlice.reducer;

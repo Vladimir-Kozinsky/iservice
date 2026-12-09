@@ -39,7 +39,7 @@
 }
 
 .tracker__wrapper {
-    margin: 0 50px;
+    margin: 0 20px;
 
     .flight {
         margin: 5px 0;
@@ -66,6 +66,11 @@
     }
 
 
+}
+
+.switch__container {
+       @include blue_text(16px);
+    margin-right: 20px;
 }
 
 // .header__links {
@@ -228,6 +233,10 @@
 
 @media (max-width: 1200px) {
     .tracker__wrapper {
+        display: none;
+    }
+
+    .switch__container {
         display: none;
     }
 }

@@ -30,29 +30,28 @@ export interface IStoreState {
 }
 
 export interface IAircraftTrack {
-    hex: string;
-    reg_number: string;
-    flag: string;
+    fr24_id: string;
+    flight: string | null;
+    callsign: string | null;
     lat: number;
-    lng: number;
+    lon: number;
+    track: number;
     alt: number;
-    dir: number;
-    speed: number;
-    v_speed: number;
-    flight_number: string;
-    flight_icao: string;
-    flight_iata: string;
-    dep_icao: string;
-    dep_iata: string;
-    arr_icao: string;
-    arr_iata: string;
-    airline_icao: string;
-    airline_iata: string;
-    aircraft_icao: string;
-    updated: number;
-    status: string;
-    type: string;
-
+    gspeed: number;
+    vspeed: number;
+    squawk: string;
+    timestamp: string;
+    source: string;
+    hex: string | null;
+    type: string | null;
+    reg: string | null;
+    painted_as: string | null;
+    operating_as: string | null;
+    orig_iata: string | null;
+    orig_icao: string | null;
+    dest_iata: string | null;
+    dest_icao: string | null;
+    eta: string | null;
 }
 
 
