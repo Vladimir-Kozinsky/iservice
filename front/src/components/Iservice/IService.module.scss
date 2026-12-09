@@ -14,3 +14,106 @@
     min-height: 80vh;
     border-bottom: 1px solid rgba(5, 29, 66, 0.15);
 }
+
+
+.tracker__wrapper.active {
+    width: 250px;
+
+    :hover {
+        cursor: pointer;
+    }
+
+    .flight__wrapper {
+        display: block;
+        transition: all 0.3s ease-in-out;
+    }
+
+    .plane__icon {
+        display: none;
+    }
+
+}
+
+
+
+.status__btn {
+    border-radius: 10px 0 0 10px;
+    width: 20px;
+    height: 100%;
+    border: none;
+    background-color: rgb(206, 206, 206);
+    writing-mode: vertical-rl;
+    // writing-mode: sideways-lr;
+
+    &:hover {
+        cursor: pointer;
+        background-color: rgb(187, 187, 187);
+    }
+}
+
+
+
+.tracker__wrapper {
+    width: 20px;
+    height: 120px;
+    position: fixed;
+    background-color: white;
+    top: 170px;
+    right: 0;
+    box-shadow: 0px 0px 7px rgb(5, 29, 66, 0.3);
+    border-radius: 10px 0 0 10px;
+    display: flex;
+    overflow: hidden;
+    transition: all 0.3s ease-in-out;
+
+    .flight__wrapper {
+        display: none;
+        transition: all 0.3s ease-in-out;
+    }
+
+    .flight {
+        margin: 5px 5px;
+        display: flex;
+        gap: 10px;
+    }
+
+    .flight__item {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .flight__item__title {
+        font-size: 12px;
+        color: grey;
+    }
+
+    .aircraft__icon {
+        width: 60px;
+        height: 21px;
+        border-radius: 3px;
+        overflow: hidden;
+
+        img {
+            width: 60px;
+        }
+
+
+    }
+
+    .flight__type {
+        background-color: rgb(214 229 240 / var(--tw-bg-opacity, 1));
+        color: #051d42;
+        padding: 0px 4px 2px;
+        border-radius: 3px;
+    }
+
+    .plane__icon {
+        left: 2px;
+        top: 8px;
+        position: absolute;
+        width: 16px;
+        border-radius: 5px;
+    }
+
+
+}

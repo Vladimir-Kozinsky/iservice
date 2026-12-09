@@ -38,38 +38,9 @@
     }
 }
 
-.tracker__wrapper {
-    margin: 0 20px;
-
-    .flight {
-        margin: 5px 0;
-        display: flex;
-        gap: 8px;
-    }
-
-    .aircraft__icon {
-        width: 60px;
-        height: 21px;
-        border-radius: 3px;
-        overflow: hidden;
-
-        img {
-            width: 60px;
-        }
-    }
-
-    .flight__reg {
-        background-color: rgb(214 229 240 / var(--tw-bg-opacity, 1));
-        color: #051d42;
-        padding: 0px 4px 2px;
-        border-radius: 3px;
-    }
-
-
-}
 
 .switch__container {
-       @include blue_text(16px);
+    @include blue_text(16px);
     margin-right: 20px;
 }
 

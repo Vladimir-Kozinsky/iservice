@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import s from './IService.module.scss'
 import { compose } from "@reduxjs/toolkit";
 import { Route, Routes } from "react-router-dom";
@@ -10,9 +10,52 @@ import SignUp from "../SignUp/SignUp";
 import Store from "./Store/Store";
 import Tools from "./Tool/Tools";
 import Requests from "./Requests/Requests";
+import { IAircraftTrack } from "../../store/reducers/storeReducer/storeReducerTypes";
+import classNames from "classnames";
+import { useDispatch, useSelector } from "react-redux";
+import { AppDispatch, RootState } from "../../store/store";
+import { clearTracking, trackAircraft } from "../../store/reducers/storeReducer/storeReducer";
+import live from './../../assets/img/png/live-icon.png';
+import planeIcon from './../../assets/img/png/live-plane.png';
 
 
 const Iservice: React.FC = () => {
+    const trackData = useSelector((state: RootState) => state.store.track);
+    const dispatch = useDispatch<AppDispatch>();
+    const [checked, setChecked] = useState(false);
+    const [trackLiveAircraft, setTrackLiveAircraft] = useState(false);
+
+
+    const handleChange = (nextChecked: boolean) => {
+        setChecked(nextChecked)
+        setTrackLiveAircraft(nextChecked);
+
+        if (nextChecked) {
+            dispatch(trackAircraft());
+        } else {
+            dispatch(clearTracking())
+        }
+    };
+
+    useEffect(() => {
+        dispatch(clearTracking())
+    }, []);
+
+    //const activeFlight = trackData[0]?.flight;
+
+    useEffect(() => {
+
+        if (!trackLiveAircraft) return;
+
+        const intervalId = setInterval(() => {
+            // Запрашиваем обновление только если пользователь смотрит страницу
+            if (document.visibilityState === 'visible') {
+                dispatch(trackAircraft()); // передайте нужный аргумент в thunk
+            }
+        }, 60000); // 60 000 мс = 1 минута
+
+        return () => clearInterval(intervalId); // Очистка при размонтировании или остановке трекинга
+    }, [dispatch]);
     return (
         <div className={s.container}>
             <div className={s.container__content__back}></div>
@@ -78,15 +121,70 @@ const Iservice: React.FC = () => {
                     <Route path="gears/new-gear" element={<NewGearForm />} />
                     <Route path="gear/:gearId" element={<GearFile />} />
                     <Route path="gear/:gearId/limit" element={<NewGearLimit />} /> */}
-                
+
                     <Route path="/" element={<Store />} />
                     <Route path="requests" element={<Requests />} />
                     <Route path="tools" element={<Tools />} />
                 </Routes>
             </main>
             <Footer theme="light" />
+            {trackData.length > 0 && <Flight flight={trackData} />}
         </div>
     )
 }
 
 export default compose(withAuthRedirect)(Iservice);
+
+type FlightProps = {
+    flight: IAircraftTrack[]
+}
+
+const Flight: React.FC<FlightProps> = ({ flight }) => {
+    const [isStatus, setIsStatus] = useState(false)
+
+
+    return (
+        <div className={classNames(s.tracker__wrapper, isStatus ? s.active : '')}>
+            <img  className={s.plane__icon} src={planeIcon} alt="icon"  />
+            <button className={s.status__btn} onClick={() => isStatus ? setIsStatus(false) : setIsStatus(true)}>
+                7Q-ASC
+            </button>
+            <div className={s.flight__wrapper}>
+                <div className={s.flight}>
+                    <div className={s.aircraft__icon}><img src={live} alt="icon" /></div>
+                    <span className={s.flight__number}>{flight[0]?.flight}</span>
+                    <span className={s.route}>{flight[0]?.orig_icao} - {flight[0]?.dest_icao}</span>
+                </div>
+                <div className={s.flight}>
+                    <div className={s.flight__item}>
+                        <span className={s.flight__item__title}>TYPE</span>
+                        <span className={s.flight__type}>{flight[0]?.type}</span>
+                    </div>
+                    <div className={s.flight__item}>
+                        <span className={s.flight__item__title}>REGISTRATION</span>
+                        <span className={s.flight__reg}>{flight[0]?.reg}</span>
+                    </div>
+                    <div className={s.flight__item}>
+                        <span className={s.flight__item__title}>SQUAWK</span>
+                        <span className={s.flight__alt}>{flight[0]?.squawk}</span>
+                    </div>
+
+                </div>
+                <div className={s.flight}>
+                    <div className={s.flight__item}>
+                        <span className={s.flight__item__title}>ALTITUDE</span>
+                        <span className={s.flight__alt}>{flight[0]?.alt}</span>
+                    </div>
+                    <div className={s.flight__item}>
+                        <span className={s.flight__item__title}>SPEED</span>
+                        <span className={s.flight__alt}>{flight[0]?.gspeed}</span>
+                    </div>
+                    <div className={s.flight__item}>
+                        <span className={s.flight__item__title}>VERTICAL SPEED</span>
+                        <span className={s.flight__alt}>{flight[0]?.vspeed}</span>
+                    </div>
+                </div>
+            </div>
+        </div >
+    )
+}
