@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import s from './IService.module.scss'
 import { compose } from "@reduxjs/toolkit";
-import { Route, Routes } from "react-router-dom";
+import { Route, Routes, Outlet } from "react-router-dom";
 import Header from "../Header/Header";
 import { withAuthRedirect } from "../HOC/withAuthRedirect";
 import Profile from "./Profile/Profile";
@@ -20,42 +20,8 @@ import planeIcon from './../../assets/img/png/live-plane.png';
 
 
 const Iservice: React.FC = () => {
-    const trackData = useSelector((state: RootState) => state.store.track);
-    const dispatch = useDispatch<AppDispatch>();
-    const [checked, setChecked] = useState(false);
-    const [trackLiveAircraft, setTrackLiveAircraft] = useState(false);
+    //const trackData = useSelector((state: RootState) => state.store.track);
 
-
-    const handleChange = (nextChecked: boolean) => {
-        setChecked(nextChecked)
-        setTrackLiveAircraft(nextChecked);
-
-        if (nextChecked) {
-            dispatch(trackAircraft());
-        } else {
-            dispatch(clearTracking())
-        }
-    };
-
-    useEffect(() => {
-        dispatch(clearTracking())
-    }, []);
-
-    //const activeFlight = trackData[0]?.flight;
-
-    useEffect(() => {
-
-        if (!trackLiveAircraft) return;
-
-        const intervalId = setInterval(() => {
-            // Запрашиваем обновление только если пользователь смотрит страницу
-            if (document.visibilityState === 'visible') {
-                dispatch(trackAircraft()); // передайте нужный аргумент в thunk
-            }
-        }, 60000); // 60 000 мс = 1 минута
-
-        return () => clearInterval(intervalId); // Очистка при размонтировании или остановке трекинга
-    }, [dispatch]);
     return (
         <div className={s.container}>
             <div className={s.container__content__back}></div>
@@ -85,8 +51,9 @@ const Iservice: React.FC = () => {
                         </div> */}
                 {/* </div>
                 </nav> */}
-                <Routes>
-                    <Route path="profile" element={<Profile />} />
+                <Outlet />
+                {/* <Routes> */}
+
                     {/* <Route path="signup" element={<SignUp />} /> */}
                     {/* <Route path="/" element={<Dashboard />} /> */}
                     {/* <Route path="aircrafts" element={<Aircrafts />} />
@@ -121,14 +88,15 @@ const Iservice: React.FC = () => {
                     <Route path="gears/new-gear" element={<NewGearForm />} />
                     <Route path="gear/:gearId" element={<GearFile />} />
                     <Route path="gear/:gearId/limit" element={<NewGearLimit />} /> */}
-
+                    {/* <Route path="profile" element={<Profile />} />
                     <Route path="/" element={<Store />} />
                     <Route path="requests" element={<Requests />} />
-                    <Route path="tools" element={<Tools />} />
-                </Routes>
+                    <Route path="tools" element={<Tools />} /> */}
+                {/* </Routes> */}
             </main>
             <Footer theme="light" />
-            {trackData.length > 0 && <Flight flight={trackData} />}
+            {/* {trackData.length > 0 && <Flight flight={trackData} />} */}
+            <Flight />
         </div>
     )
 }
@@ -136,16 +104,39 @@ const Iservice: React.FC = () => {
 export default compose(withAuthRedirect)(Iservice);
 
 type FlightProps = {
-    flight: IAircraftTrack[]
+
 }
 
-const Flight: React.FC<FlightProps> = ({ flight }) => {
+const Flight: React.FC<FlightProps> = () => {
     const [isStatus, setIsStatus] = useState(false)
 
+    const flight = useSelector((state: RootState) => state.store.track);
+    const dispatch = useDispatch<AppDispatch>();
+
+
+    useEffect(() => {
+        dispatch(clearTracking())
+    }, []);
+
+    //const activeFlight = trackData[0]?.flight;
+
+    useEffect(() => {
+
+        if (flight.length) return;
+
+        const intervalId = setInterval(() => {
+            // Запрашиваем обновление только если пользователь смотрит страницу
+            if (document.visibilityState === 'visible') {
+                dispatch(trackAircraft()); // передайте нужный аргумент в thunk
+            }
+        }, 60000); // 60 000 мс = 1 минута
+
+        return () => clearInterval(intervalId); // Очистка при размонтировании или остановке трекинга
+    }, [dispatch]);
 
     return (
         <div className={classNames(s.tracker__wrapper, isStatus ? s.active : '')}>
-            <img  className={s.plane__icon} src={planeIcon} alt="icon"  />
+            <img className={s.plane__icon} src={planeIcon} alt="icon" />
             <button className={s.status__btn} onClick={() => isStatus ? setIsStatus(false) : setIsStatus(true)}>
                 7Q-ASC
             </button>

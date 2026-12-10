@@ -74,10 +74,10 @@ const Header = ({ theme }: HeaderProps) => {
                 <div className={s.nav__wrapper} >
                     <nav className={classNames(s.headerMain__nav, isMenu && s.active)}>
                         <ul>
-                            <li><NavLink className={classNames(s.headerMain__nav__link, s.headerMain__nav__profile)} to="profile">Profile</NavLink></li>
-                            <li><NavLink className={s.headerMain__nav__link} to="/">Store</NavLink></li>
-                            <li><NavLink className={s.headerMain__nav__link} to="tools">Tools</NavLink></li>
-                            <li><NavLink className={s.headerMain__nav__link} to="requests">Requests</NavLink></li>
+                            <li><NavLink className={classNames(s.headerMain__nav__link, s.headerMain__nav__profile)} to="/i-service/profile">Profile</NavLink></li>
+                            <li><NavLink className={s.headerMain__nav__link} to="/i-service/">Store</NavLink></li>
+                            <li><NavLink className={s.headerMain__nav__link} to="/i-service/tools">Tools</NavLink></li>
+                            <li><NavLink className={s.headerMain__nav__link} to="/i-service/requests">Requests</NavLink></li>
                             <li> <Button text='Log Out' color={color} btnType='button' handler={logout} /></li>
                         </ul>
                     </nav>
@@ -113,7 +113,7 @@ const Header = ({ theme }: HeaderProps) => {
 
 
                 <div className={s.profile__wrapper}>
-                    <NavLink className={s.link} to="profile">
+                    <NavLink className={s.link} to="/i-service/profile">
                         <div className={s.link__imgWrap}  >
                             <img src={avatar} alt="user-avatar" />
                         </div>
