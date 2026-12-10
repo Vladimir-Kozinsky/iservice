@@ -20,7 +20,7 @@ import planeIcon from './../../assets/img/png/live-plane.png';
 
 
 const Iservice: React.FC = () => {
-    //const trackData = useSelector((state: RootState) => state.store.track);
+    const flight = useSelector((state: RootState) => state.store.track);
 
     return (
         <div className={s.container}>
@@ -54,9 +54,9 @@ const Iservice: React.FC = () => {
                 <Outlet />
                 {/* <Routes> */}
 
-                    {/* <Route path="signup" element={<SignUp />} /> */}
-                    {/* <Route path="/" element={<Dashboard />} /> */}
-                    {/* <Route path="aircrafts" element={<Aircrafts />} />
+                {/* <Route path="signup" element={<SignUp />} /> */}
+                {/* <Route path="/" element={<Dashboard />} /> */}
+                {/* <Route path="aircrafts" element={<Aircrafts />} />
                     <Route path="aircrafts/new-aircraft" element={<NewAircraftForm />} />
                     <Route path="aircraft/:aircraftId" element={<AircraftFile />} />
                     <Route path="aircraft/:aircraftId/legs" element={<Legs />} />
@@ -88,14 +88,14 @@ const Iservice: React.FC = () => {
                     <Route path="gears/new-gear" element={<NewGearForm />} />
                     <Route path="gear/:gearId" element={<GearFile />} />
                     <Route path="gear/:gearId/limit" element={<NewGearLimit />} /> */}
-                    {/* <Route path="profile" element={<Profile />} />
+                {/* <Route path="profile" element={<Profile />} />
                     <Route path="/" element={<Store />} />
                     <Route path="requests" element={<Requests />} />
                     <Route path="tools" element={<Tools />} /> */}
                 {/* </Routes> */}
             </main>
             <Footer theme="light" />
-            {/* {trackData.length > 0 && <Flight flight={trackData} />} */}
+            {/* {flight.length > 0 && <Flight />} */}
             <Flight />
         </div>
     )
@@ -136,46 +136,50 @@ const Flight: React.FC<FlightProps> = () => {
 
     return (
         <div className={classNames(s.tracker__wrapper, isStatus ? s.active : '')}>
-            <img className={s.plane__icon} src={planeIcon} alt="icon" />
+            {flight.length > 0 && <img className={s.plane__icon} src={planeIcon} alt="icon" />}
             <button className={s.status__btn} onClick={() => isStatus ? setIsStatus(false) : setIsStatus(true)}>
                 7Q-ASC
             </button>
-            <div className={s.flight__wrapper}>
-                <div className={s.flight}>
-                    <div className={s.aircraft__icon}><img src={live} alt="icon" /></div>
-                    <span className={s.flight__number}>{flight[0]?.flight}</span>
-                    <span className={s.route}>{flight[0]?.orig_icao} - {flight[0]?.dest_icao}</span>
-                </div>
-                <div className={s.flight}>
-                    <div className={s.flight__item}>
-                        <span className={s.flight__item__title}>TYPE</span>
-                        <span className={s.flight__type}>{flight[0]?.type}</span>
+            {flight.length > 0
+                ? <div className={s.flight__wrapper}>
+                    <div className={s.flight}>
+                        {flight.length > 0 && <div className={s.aircraft__icon}><img src={live} alt="icon" /></div>}
+                        <span className={s.flight__number}>{flight[0]?.flight}</span>
+                        <span className={s.route}>{flight[0]?.orig_icao} - {flight[0]?.dest_icao}</span>
                     </div>
-                    <div className={s.flight__item}>
-                        <span className={s.flight__item__title}>REGISTRATION</span>
-                        <span className={s.flight__reg}>{flight[0]?.reg}</span>
-                    </div>
-                    <div className={s.flight__item}>
-                        <span className={s.flight__item__title}>SQUAWK</span>
-                        <span className={s.flight__alt}>{flight[0]?.squawk}</span>
-                    </div>
+                    <div className={s.flight}>
+                        <div className={s.flight__item}>
+                            <span className={s.flight__item__title}>TYPE</span>
+                            <span className={s.flight__type}>{flight[0]?.type}</span>
+                        </div>
+                        <div className={s.flight__item}>
+                            <span className={s.flight__item__title}>REGISTRATION</span>
+                            <span className={s.flight__reg}>{flight[0]?.reg}</span>
+                        </div>
+                        <div className={s.flight__item}>
+                            <span className={s.flight__item__title}>SQUAWK</span>
+                            <span className={s.flight__alt}>{flight[0]?.squawk}</span>
+                        </div>
 
+                    </div>
+                    <div className={s.flight}>
+                        <div className={s.flight__item}>
+                            <span className={s.flight__item__title}>ALTITUDE</span>
+                            <span className={s.flight__alt}>{flight[0]?.alt} ft</span>
+                        </div>
+                        <div className={s.flight__item}>
+                            <span className={s.flight__item__title}>SPEED</span>
+                            <span className={s.flight__alt}>{flight[0]?.gspeed} kts</span>
+                        </div>
+                        <div className={s.flight__item}>
+                            <span className={s.flight__item__title}>VERTICAL SPEED</span>
+                            <span className={s.flight__alt}>{flight[0]?.vspeed} ft/s </span>
+                        </div>
+                    </div>
                 </div>
-                <div className={s.flight}>
-                    <div className={s.flight__item}>
-                        <span className={s.flight__item__title}>ALTITUDE</span>
-                        <span className={s.flight__alt}>{flight[0]?.alt}</span>
-                    </div>
-                    <div className={s.flight__item}>
-                        <span className={s.flight__item__title}>SPEED</span>
-                        <span className={s.flight__alt}>{flight[0]?.gspeed}</span>
-                    </div>
-                    <div className={s.flight__item}>
-                        <span className={s.flight__item__title}>VERTICAL SPEED</span>
-                        <span className={s.flight__alt}>{flight[0]?.vspeed}</span>
-                    </div>
-                </div>
-            </div>
+                : <div className={s.flight__wrapper__inactive}><span>No tracking data</span></div>
+            }
+
         </div >
     )
 }
