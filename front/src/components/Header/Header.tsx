@@ -78,6 +78,8 @@ const Header = ({ theme }: HeaderProps) => {
                             <li><NavLink className={s.headerMain__nav__link} to="/i-service/">Store</NavLink></li>
                             <li><NavLink className={s.headerMain__nav__link} to="/i-service/tools">Tools</NavLink></li>
                             <li><NavLink className={s.headerMain__nav__link} to="/i-service/requests">Requests</NavLink></li>
+                            <li><NavLink className={s.headerMain__nav__link} to="/i-service/aircrafts">Aircrafts</NavLink></li>
+                            <li><NavLink className={s.headerMain__nav__link} to="/i-service/engines">Engines</NavLink></li>
                             <li> <Button text='Log Out' color={color} btnType='button' handler={logout} /></li>
                         </ul>
                     </nav>

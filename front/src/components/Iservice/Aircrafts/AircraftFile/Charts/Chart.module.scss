@@ -1,0 +1,148 @@
+@import "../../../../../sass/main.scss";
+
+
+.chart__container {
+    @include dashboard_page();
+
+}
+
+.chart__wrapper {
+    width: 90%;
+    position: relative;
+    padding: 20px;
+    margin: 30px auto 0;
+    font-weight: 600;
+}
+
+.chart {
+    width: 100%;
+    padding: 0;
+    margin: 0;
+}
+
+.chart__title {
+    position: absolute;
+    margin: 0;
+    left: 10px;
+    top: 5px;
+}
+
+.chart__header {
+    width: 90%;
+    display: flex;
+    justify-content: space-around;
+    gap: 40px;
+    margin: 0 auto 30px;
+}
+
+.chart__header__item {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+
+    .title {
+        font-size: 22px;
+        font-weight: 600;
+        color: gray;
+    }
+
+    .value {
+        font-size: 22px;
+        font-weight: 600;
+    }
+}
+
+.select__wrapper {
+    margin: 50px 0 0 0;
+    padding: 0 6%;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.badge__first {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 28px;
+    height: 28px;
+    padding: 0 6px;
+    border-radius: 999px;
+    border: 1px blue solid;
+    //background: #2563eb;
+    color: blue;
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 1;
+    box-sizing: border-box;
+    margin-right: 10px;
+}
+
+.engine_first {
+    color: blue;
+}
+
+.badge__second {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 28px;
+    height: 28px;
+    padding: 0 6px;
+    border-radius: 999px;
+    border: 1px green solid;
+    //background: #2563eb;
+    color: green;
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 1;
+    box-sizing: border-box;
+    margin: 5px 10px;
+
+}
+.engine_second {
+    color: green;
+}
+
+.badge__first_frw {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 28px;
+    height: 28px;
+    padding: 0 6px;
+    border-radius: 999px;
+    border: 1px red solid;
+    //background: #2563eb;
+    color: red;
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 1;
+    box-sizing: border-box;
+    margin-right: 10px;
+}
+
+.engine_first_frw {
+    color: red;
+}
+
+.badge__second_rear {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 28px;
+    height: 28px;
+    padding: 0 6px;
+    border-radius: 999px;
+    border: 1px orange solid;
+    //background: #2563eb;
+    color: orange;
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 1;
+    box-sizing: border-box;
+    margin: 5px 10px;
+
+}
+.engine_second_rear {
+    color: orange;
+}

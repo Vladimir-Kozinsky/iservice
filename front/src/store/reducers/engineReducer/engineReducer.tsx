@@ -21,6 +21,7 @@ const initialState: IEngineState = {
         csnAtLastOverhaul: null,
         engineHistory: [],
         limits: [],
+        ecm: [],
     },
     engines: [],
     errorMessage: null,

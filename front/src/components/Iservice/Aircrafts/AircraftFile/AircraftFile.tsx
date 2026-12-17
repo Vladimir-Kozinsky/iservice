@@ -278,7 +278,7 @@ const AircraftFile = () => {
                         </div>
                         <div className={s.engines__section}>
                             <h3 className={s.section__header}>C. POWERPLANT</h3>
-                            <h3 className={classNames(s.section__header, s.second)}>D. APU</h3>
+                            {/* <h3 className={classNames(s.section__header, s.second)}>D. APU</h3> */}
                             <div className={classNames(s.engine, s.title)} >
                                 <div className={s.label__block}>
                                     <label>Engine model:</label>
@@ -312,7 +312,7 @@ const AircraftFile = () => {
                                 {engines()}
                             </div>
 
-                            {aircraft.apu && <div className={classNames(s.apu)}>
+                            {/* {aircraft.apu && <div className={classNames(s.apu)}>
                                 <div className={s.span__block} >
                                     <span>{apu.type ? apu.type : 'N/A'}</span>
                                 </div>
@@ -340,10 +340,10 @@ const AircraftFile = () => {
                                 <div className={s.span__block} >
                                     <span>{apu.csn ? subtractFC(apu.csn, apu.csnAtLastOverhaul) : 'N/A'}</span>
                                 </div>
-                            </div>}
+                            </div>} */}
                         </div>
 
-                        <div className={s.limits__section}>
+                        {/* <div className={s.limits__section}>
                             <h3 className={s.section__header}>E. INSPECTIONS</h3>
                             <div className={classNames(s.limit, s.title)}>
                                 <div className={s.label__block}>
@@ -378,8 +378,8 @@ const AircraftFile = () => {
                             <div className={s.limits__section__wrap}>
                                 {limits()}
                             </div>
-                        </div>
-                        <div className={s.gears__section}>
+                        </div> */}
+                        {/* <div className={s.gears__section}>
                             <h3 className={s.section__header}>F. LANDING GEAR</h3>
                             <div className={classNames(s.gear, s.title)}>
                                 <div className={s.label__block}>
@@ -419,16 +419,15 @@ const AircraftFile = () => {
                                 <div className={s.label__block}>
                                     <label>Remaining FC:</label>
                                 </div>
-                            </div>
-                            <div className={s.gears__section__wrap}>
-                                {/* {limits()} */}
+                            </div> */}
+                            {/* <div className={s.gears__section__wrap}>
                                 {gears()}
                             </div>
-                        </div>
+                        </div> */}
                     </div>
                 </div>
                 <div className={s.aircraftFile__container__buttons} >
-                    <FileWidget text="Legs" img={legsIcon} handler={() => navigate(`legs`)} />
+                    {/* <FileWidget text="Legs" img={legsIcon} handler={() => navigate(`legs`)} /> */}
                     <ReactToPrint
                         trigger={() => <button className={s.print__btn} >
                             <FileWidget text="Print report" img={printIcon} />
@@ -437,12 +436,14 @@ const AircraftFile = () => {
                     />
                     <FileWidget text="Install Engine" img={engineIcon} handler={() => navigate('engine/install')} />
                     <FileWidget text="Remove Engine" img={engineIcon} isMute={aircraft.engines.length ? false : true} handler={() => navigate('engine/remove')} />
-                    <FileWidget text="new limit" img={timerIcon} handler={() => navigate('limit')} />
+                    <FileWidget text="Add ECM data" img={engineIcon} handler={() => navigate('ecm')} />
+                    <FileWidget text="ECM" img={engineIcon} handler={() => navigate('chart')} />
+                    {/* <FileWidget text="new limit" img={timerIcon} handler={() => navigate('limit')} />
                     <FileWidget text="del limit" img={timerDelIcon} handler={() => navigate('limit/del')} />
                     <FileWidget text="Install APU" img={apuIcon} isMute={aircraft.apu?.msn ? true : false} handler={() => navigate('apu/install')} />
                     <FileWidget text="remove APU" img={apuIcon} isMute={aircraft.apu?.msn ? false : true} handler={() => navigate('apu/remove')} />
                     <FileWidget text="install LG" img={lgIcon} isMute={false} handler={() => navigate('lg/install')} />
-                    <FileWidget text="remove LG" img={lgIcon} isMute={false} handler={() => navigate('lg/remove')} />
+                    <FileWidget text="remove LG" img={lgIcon} isMute={false} handler={() => navigate('lg/remove')} /> */}
                 </div>
             </div>
             <div className={s.aircraftFile__buttons} >

@@ -17,6 +17,16 @@ import Profile from './components/Iservice/Profile/Profile';
 import Store from './components/Iservice/Store/Store';
 import Requests from './components/Iservice/Requests/Requests';
 import Tools from './components/Iservice/Tool/Tools';
+import Engines from './components/Iservice/Engines/Engines';
+import NewEngineForm from './components/Iservice/Engines/NewEngineForm/NewEngineForm';
+import EngineFile from './components/Iservice/Engines/EngineFile/EngineFile';
+import NewEcmDataForm from './components/Iservice/Engines/EngineFile/EcmData/NewEcmDataForm';
+import Aircrafts from './components/Iservice/Aircrafts/Aircrafts';
+import NewAircraftForm from './components/Iservice/Aircrafts/NewAircraftForm/NewAircraftForm';
+import AircraftFile from './components/Iservice/Aircrafts/AircraftFile/AircraftFile';
+import InstallEngine from './components/Iservice/Aircrafts/AircraftFile/InstallEngine/InstallEngine';
+import RemoveEngine from './components/Iservice/Aircrafts/AircraftFile/RemoveEngine/RemoveEngine';
+import Chart from './components/Iservice/Aircrafts/AircraftFile/Charts/Chart';
 
 const App: React.FC = () => {
   let location = useLocation();
@@ -65,6 +75,19 @@ const App: React.FC = () => {
               <Route path="profile" element={<Profile />} />
               <Route path="requests" element={<Requests />} />
               <Route path="tools" element={<Tools />} />
+
+              <Route path="aircrafts" element={<Aircrafts />} />
+              <Route path="aircraft/:aircraftId/ecm" element={<NewEcmDataForm />} />
+              <Route path="aircraft/:aircraftId" element={<AircraftFile />} />
+              <Route path="aircrafts/new-aircraft" element={<NewAircraftForm />} />
+              <Route path="aircraft/:aircraftId/engine/install" element={<InstallEngine />} />
+              <Route path="aircraft/:aircraftId/engine/remove" element={<RemoveEngine />} />
+              <Route path="aircraft/:aircraftId/chart" element={<Chart />} />
+
+              <Route path="engines" element={<Engines />} />
+              <Route path="engines/new-engine" element={<NewEngineForm />} />
+              <Route path="engine/:engineId" element={<EngineFile />} />
+
             </Route>
             <Route path="*" element={<Navigate to="/i-service" replace />} />
           </Routes>
