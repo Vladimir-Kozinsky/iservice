@@ -4,7 +4,7 @@ import ReactECharts from 'echarts-for-react';
 import { useDispatch, useSelector } from "react-redux";
 
 import FormSelect from "../../../../../common/Select/Select";
-import { EcmDataType, IAircraft, IGetEcmDataDto } from "../../../../../types/types";
+import { EcmDataType, IAircraft, IEngine, IGetEcmDataDto } from "../../../../../types/types";
 import { AppDispatch, RootState } from "../../../../../store/store";
 import { Field, Form, Formik, FormikHelpers } from "formik";
 import Input from "../../../../../common/inputs/Input";
@@ -16,11 +16,13 @@ import { getEcmData } from "../../../../../store/reducers/aircraftReducer/aircra
 const Chart: React.FC = () => {
     const dispatch = useDispatch<AppDispatch>();
     const aircraft = useSelector((state: RootState) => state.aircraft.choosedAircraft);
+    const ecm = useSelector((state: RootState) => state.aircraft.ecm);
     const installedEngines = useSelector((state: RootState) => state.aircraft.installedEngines);
-    const [selectOption, setSelectOptions] = useState<number>(60);
+    const [selectOption, setSelectOptions] = useState<number>(365);
     const [searchParam, setSearchParam] = useState({ from: '', to: '' });
     const [isLoader, setIsLoader] = useState<boolean | undefined>(false);
 
+    console.log(new Date('01-Dec-2026 05:05:50'))
     const options = [
         { value: 30, label: '30 days' },
         { value: 60, label: '60 days' },
@@ -59,7 +61,7 @@ const Chart: React.FC = () => {
             <div className={s.select__wrapper}>
                 <Formik
                     initialValues={{
-                        engines: aircraft.engines, 
+                        engines: aircraft.engines,
                         range: selectOption,
                         from: '',
                         to: ''
@@ -82,7 +84,7 @@ const Chart: React.FC = () => {
                                 setSearchParam({ from: values.from, to: values.to });
                             }
                             setIsLoader(true);
-                            await dispatch(getEcmData({ engines: aircraft.engines,  from: values.from, to: values.to, range: selectOption }));
+                            await dispatch(getEcmData({ engines: aircraft.engines, from: values.from, to: values.to, range: selectOption }));
                             setIsLoader(false);
                         })()
 
@@ -112,15 +114,15 @@ const Chart: React.FC = () => {
                     )}
                 </Formik>
                 <FormSelect options={options} onChange={() => 'dispatch()'}
-                    customStyles={''} error={'failue'} setSelectedOption={setSelectOptions} defaultValue={{ value: 60, label: '60 days' }} errorMessage={'error'} />
+                    customStyles={''} error={'failue'} setSelectedOption={setSelectOptions} defaultValue={{ value: 365, label: '60 days' }} errorMessage={'error'} />
             </div>
 
-            {/* <EgtTakeOff eng1={testData1} eng2={testData2} aircraft={aircraft} />
-            <EgtCruise eng1={testData1} eng2={testData2} aircraft={aircraft} />
-            <FuelFlowTakeOff eng1={testData1} eng2={testData2} aircraft={aircraft} />
-            <FuelFlowCruise eng1={testData1} eng2={testData2} aircraft={aircraft} />
-            <CoreVibTakeOff eng1={testData1} eng2={testData2} aircraft={aircraft} />
-            <CoreVibCruise eng1={testData1} eng2={testData2} aircraft={aircraft} /> */}
+            {(ecm?.eng1 || ecm?.eng2) && <EgtTakeOff eng1={ecm?.eng1} eng2={ecm?.eng2} engines={installedEngines} />}
+            {(ecm?.eng1 || ecm?.eng2) && <EgtCruise eng1={ecm?.eng1} eng2={ecm?.eng2} engines={installedEngines} />}
+            {(ecm?.eng1 || ecm?.eng2) && <FuelFlowTakeOff eng1={ecm?.eng1} eng2={ecm?.eng2} engines={installedEngines} />}
+            {(ecm?.eng1 || ecm?.eng2) && <FuelFlowCruise eng1={ecm?.eng1} eng2={ecm?.eng2} engines={installedEngines} />}
+            {(ecm?.eng1 || ecm?.eng2) && <CoreVibTakeOff eng1={ecm?.eng1} eng2={ecm?.eng2} engines={installedEngines} />}
+            {(ecm?.eng1 || ecm?.eng2) && <CoreVibCruise eng1={ecm?.eng1} eng2={ecm?.eng2} engines={installedEngines} />}
         </div>
     )
 }
@@ -128,12 +130,12 @@ const Chart: React.FC = () => {
 export default Chart;
 
 type ChartPropsType = {
-    aircraft: IAircraft;
     eng1: EcmDataType[];
     eng2: EcmDataType[];
+    engines: IEngine[];
 }
 
-export const EgtTakeOff: React.FC<ChartPropsType> = ({ eng1, eng2, aircraft }) => {
+export const EgtTakeOff: React.FC<ChartPropsType> = ({ eng1, eng2, engines }) => {
     const data1: [string, number][] = eng1
         .filter((item: EcmDataType) => item.FPHASE === 'TAKEOFF')
         .map((item: EcmDataType) => [item.DATE, item.EXHAUST_GAS_TEMP]);
@@ -211,14 +213,14 @@ export const EgtTakeOff: React.FC<ChartPropsType> = ({ eng1, eng2, aircraft }) =
             <ReactECharts option={option} className={s.chart} style={{ height: 300 }} />
             <div><span>Y1 - Exhaust Gas Temperature | TAKEOFF | Raw</span></div>
             <div>
-                <span className={s.badge__first}>1</span ><span className={s.engine_first}>{aircraft.engines[0]}</span>
-                <span className={s.badge__second}>2</span><span className={s.engine_second}>{aircraft.engines[1]}</span>
+                <span className={s.badge__first}>1</span ><span className={s.engine_first}>{engines[1].msn}</span>
+                <span className={s.badge__second}>2</span><span className={s.engine_second}>{engines[1].msn}</span>
             </div>
         </div>
     )
 }
 
-export const EgtCruise: React.FC<ChartPropsType> = ({ eng1, eng2, aircraft }) => {
+export const EgtCruise: React.FC<ChartPropsType> = ({ eng1, eng2, engines }) => {
     const data1: [string, number][] = eng1
         .filter((item: EcmDataType) => item.FPHASE === 'CRUISE')
         .map((item: EcmDataType) => [item.DATE, item.EXHAUST_GAS_TEMP]);
@@ -297,14 +299,14 @@ export const EgtCruise: React.FC<ChartPropsType> = ({ eng1, eng2, aircraft }) =>
             <ReactECharts option={option} className={s.chart} style={{ height: 300 }} />
             <div><span>Y1 - Exhaust Gas Temperature | CRUISE | Raw</span></div>
             <div>
-                <span className={s.badge__first}>1</span ><span className={s.engine_first}>{aircraft.engines[0]}</span>
-                <span className={s.badge__second}>2</span><span className={s.engine_second}>{aircraft.engines[1]}</span>
+                <span className={s.badge__first}>1</span ><span className={s.engine_first}>{engines[0].msn}</span>
+                <span className={s.badge__second}>2</span><span className={s.engine_second}>{engines[1].msn}</span>
             </div>
         </div>
     )
 }
 
-export const FuelFlowTakeOff: React.FC<ChartPropsType> = ({ eng1, eng2, aircraft }) => {
+export const FuelFlowTakeOff: React.FC<ChartPropsType> = ({ eng1, eng2, engines }) => {
     const data1: [string, number][] = eng1
         .filter((item: EcmDataType) => item.FPHASE === 'TAKEOFF')
         .map((item: EcmDataType) => [item.DATE, item.FUEL_FLOW]);
@@ -382,14 +384,14 @@ export const FuelFlowTakeOff: React.FC<ChartPropsType> = ({ eng1, eng2, aircraft
             <ReactECharts option={option} className={s.chart} style={{ height: 300 }} />
             <div><span>Y1 - Fuel Flow | TAKEOFF | Raw</span></div>
             <div>
-                <span className={s.badge__first}>1</span ><span className={s.engine_first}>{aircraft.engines[0]}</span>
-                <span className={s.badge__second}>2</span><span className={s.engine_second}>{aircraft.engines[1]}</span>
+                <span className={s.badge__first}>1</span ><span className={s.engine_first}>{engines[0].msn}</span>
+                <span className={s.badge__second}>2</span><span className={s.engine_second}>{engines[1].msn}</span>
             </div>
         </div>
     )
 }
 
-export const FuelFlowCruise: React.FC<ChartPropsType> = ({ eng1, eng2, aircraft }) => {
+export const FuelFlowCruise: React.FC<ChartPropsType> = ({ eng1, eng2, engines }) => {
     const data1: [string, number][] = eng1
         .filter((item: EcmDataType) => item.FPHASE === 'CRUISE')
         .map((item: EcmDataType) => [item.DATE, item.FUEL_FLOW]);
@@ -467,14 +469,14 @@ export const FuelFlowCruise: React.FC<ChartPropsType> = ({ eng1, eng2, aircraft 
             <ReactECharts option={option} className={s.chart} style={{ height: 300 }} />
             <div><span>Y1 - Fuel Flow | CRUISE | Raw</span></div>
             <div>
-                <span className={s.badge__first}>1</span ><span className={s.engine_first}>{aircraft.engines[0]}</span>
-                <span className={s.badge__second}>2</span><span className={s.engine_second}>{aircraft.engines[1]}</span>
+                <span className={s.badge__first}>1</span ><span className={s.engine_first}>{engines[0].msn}</span>
+                <span className={s.badge__second}>2</span><span className={s.engine_second}>{engines[1].msn}</span>
             </div>
         </div>
     )
 }
 
-export const CoreVibTakeOff: React.FC<ChartPropsType> = ({ eng1, eng2, aircraft }) => {
+export const CoreVibTakeOff: React.FC<ChartPropsType> = ({ eng1, eng2, engines }) => {
     const coreVibFront1: [string, number][] = eng1
         .filter((item: EcmDataType) => item.FPHASE === 'TAKEOFF')
         .map((item: EcmDataType) => [item.DATE, item.CORE_VIB_FRONT]);
@@ -625,32 +627,32 @@ export const CoreVibTakeOff: React.FC<ChartPropsType> = ({ eng1, eng2, aircraft 
             <ReactECharts option={option} className={s.chart} style={{ height: 300 }} />
             <div><span>Y1 - Core Vibration Rear | TAKEOFF | Raw</span></div>
             <div>
-                <span className={s.badge__first}>1</span ><span className={s.engine_first}>{aircraft.engines[0]}</span>
-                <span className={s.badge__second}>2</span><span className={s.engine_second}>{aircraft.engines[1]}</span>
+                <span className={s.badge__first}>1</span ><span className={s.engine_first}>{engines[0].msn}</span>
+                <span className={s.badge__second}>2</span><span className={s.engine_second}>{engines[1].msn}</span>
             </div>
 
             <div><span>Y1 - Core Vibration Rear | TAKEOFF | Smoothed</span></div>
             <div>
-                <span className={s.badge__first}>1</span ><span className={s.engine_first}>{aircraft.engines[0]}</span>
-                <span className={s.badge__second}>2</span><span className={s.engine_second}>{aircraft.engines[1]}</span>
+                <span className={s.badge__first}>1</span ><span className={s.engine_first}>{engines[0].msn}</span>
+                <span className={s.badge__second}>2</span><span className={s.engine_second}>{engines[1].msn}</span>
             </div>
 
             <div><span>Y1 - Core Vibration Forward | TAKEOFF | Raw</span></div>
             <div>
-                <span className={s.badge__first_frw}>1</span ><span className={s.engine_first_frw}>{aircraft.engines[0]}</span>
-                <span className={s.badge__second_rear}>2</span><span className={s.engine_second_rear}>{aircraft.engines[1]}</span>
+                <span className={s.badge__first_frw}>1</span ><span className={s.engine_first_frw}>{engines[0].msn}</span>
+                <span className={s.badge__second_rear}>2</span><span className={s.engine_second_rear}>{engines[1].msn}</span>
             </div>
 
             <div><span>Y1 - Core Vibration Forward | TAKEOFF | Smoothed</span></div>
             <div>
-                <span className={s.badge__first_frw}>1</span ><span className={s.engine_first_frw}>{aircraft.engines[0]}</span>
-                <span className={s.badge__second_rear}>2</span><span className={s.engine_second_rear}>{aircraft.engines[1]}</span>
+                <span className={s.badge__first_frw}>1</span ><span className={s.engine_first_frw}>{engines[0].msn}</span>
+                <span className={s.badge__second_rear}>2</span><span className={s.engine_second_rear}>{engines[1].msn}</span>
             </div>
         </div>
     )
 }
 
-export const CoreVibCruise: React.FC<ChartPropsType> = ({ eng1, eng2, aircraft }) => {
+export const CoreVibCruise: React.FC<ChartPropsType> = ({ eng1, eng2, engines }) => {
     const coreVibFront1: [string, number][] = eng1
         .filter((item: EcmDataType) => item.FPHASE === 'CRUISE')
         .map((item: EcmDataType) => [item.DATE, item.CORE_VIB_FRONT]);
@@ -705,7 +707,7 @@ export const CoreVibCruise: React.FC<ChartPropsType> = ({ eng1, eng2, aircraft }
             },
             {
                 type: 'line',
-                smooth: true,
+                // smooth: true,
                 showSymbol: false,
                 lineStyle: {
                     width: 2,
@@ -726,7 +728,7 @@ export const CoreVibCruise: React.FC<ChartPropsType> = ({ eng1, eng2, aircraft }
             },
             {
                 type: 'line',
-                smooth: true,
+                // smooth: true,
                 showSymbol: false,
                 lineStyle: {
                     width: 2,
@@ -747,7 +749,7 @@ export const CoreVibCruise: React.FC<ChartPropsType> = ({ eng1, eng2, aircraft }
             },
             {
                 type: 'line',
-                smooth: true,
+                // smooth: true,
                 showSymbol: false,
                 lineStyle: {
                     width: 2,
@@ -768,7 +770,7 @@ export const CoreVibCruise: React.FC<ChartPropsType> = ({ eng1, eng2, aircraft }
             },
             {
                 type: 'line',
-                smooth: true,
+                // smooth: true,
                 showSymbol: false,
                 lineStyle: {
                     width: 2,
@@ -801,26 +803,26 @@ export const CoreVibCruise: React.FC<ChartPropsType> = ({ eng1, eng2, aircraft }
             <ReactECharts option={option} className={s.chart} style={{ height: 300 }} />
             <div><span>Y1 - Core Vibration Rear | CRUISE | Raw</span></div>
             <div>
-                <span className={s.badge__first}>1</span ><span className={s.engine_first}>{aircraft.engines[0]}</span>
-                <span className={s.badge__second}>2</span><span className={s.engine_second}>{aircraft.engines[1]}</span>
+                <span className={s.badge__first}>1</span ><span className={s.engine_first}>{engines[0].msn}</span>
+                <span className={s.badge__second}>2</span><span className={s.engine_second}>{engines[1].msn}</span>
             </div>
 
             <div><span>Y1 - Core Vibration Rear | CRUISE | Smoothed</span></div>
             <div>
-                <span className={s.badge__first}>1</span ><span className={s.engine_first}>{aircraft.engines[0]}</span>
-                <span className={s.badge__second}>2</span><span className={s.engine_second}>{aircraft.engines[1]}</span>
+                <span className={s.badge__first}>1</span ><span className={s.engine_first}>{engines[0].msn}</span>
+                <span className={s.badge__second}>2</span><span className={s.engine_second}>{engines[1].msn}</span>
             </div>
 
             <div><span>Y1 - Core Vibration Forward | CRUISE | Raw</span></div>
             <div>
-                <span className={s.badge__first_frw}>1</span ><span className={s.engine_first_frw}>{aircraft.engines[0]}</span>
-                <span className={s.badge__second_rear}>2</span><span className={s.engine_second_rear}>{aircraft.engines[1]}</span>
+                <span className={s.badge__first_frw}>1</span ><span className={s.engine_first_frw}>{engines[0].msn}</span>
+                <span className={s.badge__second_rear}>2</span><span className={s.engine_second_rear}>{engines[1].msn}</span>
             </div>
 
             <div><span>Y1 - Core Vibration Forward | CRUISE | Smoothed</span></div>
             <div>
-                <span className={s.badge__first_frw}>1</span ><span className={s.engine_first_frw}>{aircraft.engines[0]}</span>
-                <span className={s.badge__second_rear}>2</span><span className={s.engine_second_rear}>{aircraft.engines[1]}</span>
+                <span className={s.badge__first_frw}>1</span ><span className={s.engine_first_frw}>{engines[0].msn}</span>
+                <span className={s.badge__second_rear}>2</span><span className={s.engine_second_rear}>{engines[1].msn}</span>
             </div>
         </div>
     )

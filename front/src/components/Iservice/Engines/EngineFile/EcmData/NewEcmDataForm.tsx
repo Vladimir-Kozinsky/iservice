@@ -32,8 +32,8 @@ const NewEcmDataForm: React.FC = () => {
             <Formik
                 initialValues={{
                     engines: aircraft.engines,
-                    cruise: '7Q-ASC#CRUISE#01-Dec-2026 05:05:50#1#1#0#1#1#33000#-19.5#258#0.730#87.3#672.5#91.3#1277.1#46#95#0.42#0.26#0.14#0.30#35.3#87.4#691.0#90.5#1295.2#47#86#0.74#0.38#0.24#0.06#35.3',
-                    takeoff: '7Q-ASC#TAKEOFF#01-Dec-2026 04:40:34#1#1#0#1#1#5740#17.8#180#0.300#92.8#849.0#96.9#3276.7#58#78#0.16#0.18#0.34#0.28#47.1#92.6#860.5#96.0#3276.7#58#72#0.46#0.26#0.40#0.50#46.4',
+                    cruise: '',
+                    takeoff: '',
                 }}
                 validate={values => {
                     interface ICreateAircraftErrorsDto {
