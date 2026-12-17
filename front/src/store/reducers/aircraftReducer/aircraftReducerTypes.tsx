@@ -1,4 +1,4 @@
-import { IAircraft, IGear } from "../../../types/types";
+import { EcmDataType, IAircraft, IGear } from "../../../types/types";
 import { IEngine } from "../../../types/types";
 
 export interface IAircraftState {
@@ -8,6 +8,10 @@ export interface IAircraftState {
     aircrafts: IAircraft[];
     errorMessage: string | null;
     successMessage: string | null;
+    ecm: {
+        eng1: EcmDataType[];
+        eng2: EcmDataType[];
+    } | null
 }
 
 export interface IAircraftRejectResponse {

@@ -1,7 +1,7 @@
 import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit'
 import aircraftAPI from '../../../API/aircraftAPI';
 import { IAircraftRejectResponse, IAircraftState } from './aircraftReducerTypes';
-import { IAircraft, IApu, IEngine, IGear, ILg, ILimit } from '../../../types/types';
+import { IAddEcmDataDto, IAircraft, IApu, IEngine, IGear, IGetEcmDataDto, ILg, ILimit } from '../../../types/types';
 import { ICreateAircraftDto } from '../../../components/Iservice/Aircrafts/NewAircraftForm/NewAircraftForm';
 import { INewLimitDto } from '../../../components/Iservice/Aircrafts/AircraftFile/NewLimit/NewLimit';
 import { IDelLimitDto } from '../../../components/Iservice/Aircrafts/AircraftFile/DelLimit/DelLimit';
@@ -51,6 +51,7 @@ const initialState: IAircraftState = {
     aircrafts: [],
     errorMessage: null,
     successMessage: null,
+    ecm: null,
 }
 
 const aircraftSlice = createSlice({
@@ -224,6 +225,22 @@ const aircraftSlice = createSlice({
         builder.addCase(removeApu.rejected, (state: IAircraftState, action: PayloadAction<any>) => {
             state.errorMessage = action.payload.message;
         })
+
+        builder.addCase(addEcmData.fulfilled, (state: IAircraftState, action: PayloadAction<any>) => {
+            state.successMessage = "ECM Data successfully added";
+        })
+
+        builder.addCase(addEcmData.rejected, (state: IAircraftState, action: PayloadAction<any>) => {
+            state.errorMessage = action.payload.message;
+        })
+
+        builder.addCase(getEcmData.fulfilled, (state: IAircraftState, action: PayloadAction<any>) => {
+            state.ecm = action.payload;
+        })
+
+        builder.addCase(getEcmData.rejected, (state: IAircraftState, action: PayloadAction<any>) => {
+            state.errorMessage = action.payload.message;
+        })
     },
 })
 
@@ -375,6 +392,32 @@ export const removeGear = createAsyncThunk(
     async (removeGearDto: IRemoveGearDto, thunkAPI) => {
         try {
             const response = await aircraftAPI.removeGear(removeGearDto);
+            return response.data;
+        } catch (error: any) {
+            return thunkAPI.rejectWithValue(error.response.data as IAircraftRejectResponse);
+        }
+
+    }
+)
+
+export const addEcmData = createAsyncThunk(
+    'aircraft/ecm/add',
+    async (addEcmDataDto: IAddEcmDataDto, thunkAPI) => {
+        try {
+            const response = await aircraftAPI.addEcmData(addEcmDataDto);
+            return response.data;
+        } catch (error: any) {
+            return thunkAPI.rejectWithValue(error.response.data as IAircraftRejectResponse);
+        }
+
+    }
+)
+
+export const getEcmData = createAsyncThunk(
+    'aircraft/ecm',
+    async (getEcmDataDto: IGetEcmDataDto, thunkAPI) => {
+        try {
+            const response = await aircraftAPI.getEcmData(getEcmDataDto);
             return response.data;
         } catch (error: any) {
             return thunkAPI.rejectWithValue(error.response.data as IAircraftRejectResponse);

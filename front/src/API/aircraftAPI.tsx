@@ -9,6 +9,7 @@ import { IInstallApuDto } from "../components/Iservice/Aircrafts/AircraftFile/In
 import { IRemoveApuDto } from "../components/Iservice/Aircrafts/AircraftFile/RemoveApu/RemoveApu";
 import { IInstallGearDto } from "../components/Iservice/Aircrafts/AircraftFile/InstallGear/InstallGear";
 import { IRemoveGearDto } from "../components/Iservice/Aircrafts/AircraftFile/RemoveGear/RemoveGear";
+import { IAddEcmDataDto, IGetEcmDataDto } from "../types/types";
 
 const proxy = axios.create({
     baseURL: generalAPIData.baseURL,
@@ -73,7 +74,7 @@ const aircraftAPI = {
     async removeApu(removeApuDto: IRemoveApuDto) {
         const response = await proxy.post('/aircraft/apu/remove', removeApuDto);
         return response;
-    }
+    },
     // async getAircraft(msn: string) {
     //     const response = await proxy.get('/aircraft');
     //     return response;
@@ -103,6 +104,16 @@ const aircraftAPI = {
     //     const response = await proxy.post('/aircraft/legs/edit', { msn, legId, leg });
     //     return response;
     // },
+
+    async addEcmData(addEcmDataDto: IAddEcmDataDto) {
+        const response = await proxy.post('/aircraft/ecm/add', addEcmDataDto);
+        return response;
+    },
+
+    async getEcmData(getEcmDataDto: IGetEcmDataDto) {
+        const response = await proxy.post('/aircraft/ecm', getEcmDataDto);
+        return response;
+    }
 }
 
 export default aircraftAPI;

@@ -50,44 +50,7 @@ export interface IEngine {
     csnAtLastOverhaul: string | null;
     engineHistory: IEngineHistory[];
     limits: ICfm56EngineLimit[];
-    ecm: IEcm[];
-}
-
-export interface IEcm {
-    aircraft: string;
-    phase: string;
-    date: string;
-    ENGINE_BLEED_VALVE_1: number;
-    ENGINE_BLEED_VALVE_2: number;
-    ISOLATION_VALVE_LEFT: number;
-    ECS_PACK_VALVE_1: number;
-    ECS_PACK_VALVE_2: number;
-    ALTITUDE: string;
-    TOTAL_AIR_TEMPERATURE: string;
-    COMPUTED_AIR_SPEED: string;
-    MACH: number;
-    FAN_SPEED_1: number;
-    EXHAUST_GAS_TEMP_1: number;
-    CORE_SPEED_1: number;
-    FUEL_FLOW_1: number;
-    OIL_PRESSURE_1: number;
-    OIL_TEMPERATURE_1: number;
-    FAN_VIB_FRONT_1: number;
-    FAN_VIB_REAR_1: number;
-    CORE_VIB_FRONT_1: number;
-    CORE_VIB_REAR_1: number;
-    THROTTLE_LEVER_ANGLE_1: number;
-    FAN_SPEED_2: number;
-    EXHAUST_GAS_TEMP_2: number;
-    CORE_SPEED_2: number;
-    FUEL_FLOW_2: number;
-    OIL_PRESSURE_2: number;
-    OIL_TEMPERATURE_2: number;
-    FAN_VIB_FRONT_2: number;
-    FAN_VIB_REAR_2: number;
-    CORE_VIB_FRONT_2: number;
-    CORE_VIB_REAR_2: number;
-    THROTTLE_LEVER_ANGLE_2: number;
+    ecm: EcmDataType[];
 }
 
 interface ILimits {
@@ -363,7 +326,7 @@ export interface ITool {
 }
 
 export interface IAddEcmDataDto {
-    aircraftId: string;
+    engines: string[];
     cruise: string;
     takeoff: string;
 }
@@ -393,3 +356,11 @@ export type EcmDataType = {
     CORE_VIB_REAR: number;
     THROTTLE_LEVER_ANGLE: number;
 }
+
+export interface IGetEcmDataDto {
+    engines: string[];
+    range: number;
+    from?: string;
+    to?: string;
+}
+

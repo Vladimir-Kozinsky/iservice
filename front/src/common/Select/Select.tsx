@@ -20,7 +20,7 @@ const transitionStyles: transitionStylesType = {
 };
 
 interface IOption {
-    value: string | null;
+    value: number;
     label: string | null;
 }
 
@@ -29,7 +29,7 @@ type SelectProps = {
     onChange: () => void;
     customStyles: any;
     error: string | undefined;
-    setSelectedOption: (selectedOption: null | string) => void
+    setSelectedOption: (selectedOption: number) => void
     defaultValue: any;
     errorMessage: string;
 }
@@ -42,7 +42,7 @@ const FormSelect: React.FC<SelectProps> = ({ options, onChange, customStyles, er
     }, [error])
     return (
         <div className={s.formSelect}>
-            <Select onFocus={() => !error && setSelectedOption('error')}
+            <Select onFocus={() => !error && setSelectedOption(0)}
                 className={s.select}
                 options={options}
                 onChange={onChange}

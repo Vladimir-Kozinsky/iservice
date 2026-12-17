@@ -146,3 +146,31 @@
 .engine_second_rear {
     color: orange;
 }
+
+.legs__filter {
+    width: 600px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 10px auto 0;
+
+    label {
+        margin-right: 8px;
+        color: #0a2640;
+        font-size: 16px;
+        font-family: "Manrope";
+        font-style: normal;
+        font-weight: 700;
+    }
+
+    .value__wrap {
+        input {
+            width: 125px;
+            height: 34px;
+        }
+    }
+
+    button {
+        margin-top: 22px;
+    }
+}
