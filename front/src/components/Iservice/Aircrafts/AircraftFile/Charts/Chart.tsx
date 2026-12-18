@@ -30,8 +30,12 @@ const Chart: React.FC = () => {
     ]
 
     useEffect(() => {
-        dispatch(getEcmData({ engines: aircraft.engines, range: selectOption }));
+        dispatch(getEcmData({
+            engines: aircraft.engines,
+            range: selectOption
+        }));
     }, [])
+
 
     return (
         <div className={s.chart__container} >
@@ -93,6 +97,7 @@ const Chart: React.FC = () => {
                         values,
                         errors,
                         touched,
+                        setFieldValue,
                         handleChange,
                         handleBlur,
                         handleSubmit,
@@ -102,22 +107,40 @@ const Chart: React.FC = () => {
                                 <label>From</label>
                                 <Field type='date' id='from' name='from'
                                     style={{
-                                        'border-radius': '0px',
+                                        'font': 'inherit',
+                                        'height': '37px',
+                                        'border-radius': '4px',
                                         border: '0.5px solid #cccccc'
                                     }}
                                     placeholder='' error={errors.from} as={Input}
-                                    touched={() => { if (values.from && values.to) return dispatch(getEcmData({ engines: aircraft.engines, from: values.from, to: values.to, range: selectOption })) }}
+                                    onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
+                                        const newDate = e.target.value;
+                                        // Обновляем значение Formik
+                                        setFieldValue('from', newDate);
+                                        // Отправляем запрос
+                                        dispatch(getEcmData({ engines: aircraft.engines, from: newDate, to: values.to, range: selectOption }))
+                                    }}
                                 />
                             </div>
                             <div className={s.value__wrap}>
                                 <label>To</label>
                                 <Field type='date' id='to' name='to'
                                     style={{
-                                        'border-radius': '0px',
+                                        'font': 'inherit',
+                                        'height': '37px',
+                                        'border-radius': '4px',
                                         border: '0.5px solid #cccccc'
                                     }}
                                     placeholder='' error={errors.from} as={Input}
-                                    touched={() => { if (values.from && values.to) return dispatch(getEcmData({ engines: aircraft.engines, from: values.from, to: values.to, range: selectOption })) }} />
+
+                                    onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
+                                        const newDate = e.target.value;
+                                        // Обновляем значение Formik
+                                        setFieldValue('to', newDate);
+                                        // Отправляем запрос
+                                        dispatch(getEcmData({ engines: aircraft.engines, from: values.from, to: newDate, range: selectOption }))
+                                    }}
+                                />
                             </div>
                             {/* <Button text="Search" color="white" btnType="submit" /> */}
                         </Form>

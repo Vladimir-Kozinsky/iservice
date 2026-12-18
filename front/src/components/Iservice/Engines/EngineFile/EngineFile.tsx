@@ -26,17 +26,16 @@ const EngineFile: React.FC = () => {
                 <div className={s.info__container}>
                     <div className={s.info}>
                         <EngineInfoSection engine={engine} />
-                        {/* {engine.position ?  <EngineInstallSection engine={engine} /> : null}
+                        {engine.position ? <EngineInstallSection engine={engine} /> : null}
                         <EngineOverhaulSection engine={engine} />
                         <Cfm56LimitSection engine={engine} />
-                        <EngineHistory engine={engine} /> */}
+                        <EngineHistory engine={engine} />
                     </div>
                 </div>
                 <div className={s.engineFile__container__buttons} >
                     {/* <FileWidget text="Edit Engine" img={engineIcon} handler={() => navigate('edit')} />
                     <FileWidget text="Print report" img={printIcon} handler={() => navigate('report')} />
                     <FileWidget text="ADD LLP" img={timerIcon} handler={() => navigate('limit')} /> */}
-                    <FileWidget text="ADD Engine Data" img={engineIcon} handler={() => navigate('limit/del')} />
                 </div>
             </div>
             <div className={s.engineFile__buttons} >

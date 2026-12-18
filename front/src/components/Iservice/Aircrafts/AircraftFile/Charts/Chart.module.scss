@@ -100,6 +100,7 @@
     margin: 5px 10px;
 
 }
+
 .engine_second {
     color: green;
 }
@@ -144,24 +145,24 @@
     margin: 5px 10px;
 
 }
+
 .engine_second_rear {
     color: orange;
 }
 
 .legs__filter {
-    width: 600px;
+    width: 400px;
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin: 10px auto 0;
+    gap: 30px;
+    align-items: start;
 
     label {
         margin-right: 8px;
-        color: #0a2640;
-        font-size: 16px;
+        color: rgb(146, 146, 146);
+        font-size: 14px;
         font-family: "Manrope";
         font-style: normal;
-        font-weight: 700;
+        font-weight: 600;
     }
 
     .value__wrap {

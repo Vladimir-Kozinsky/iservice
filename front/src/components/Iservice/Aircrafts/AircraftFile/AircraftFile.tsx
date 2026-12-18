@@ -36,6 +36,7 @@ const AircraftFile = () => {
     }
 
     const engines = () => sortEngines(installedEngines).map((engine: IEngine) => (
+        
         <div key={engine.msn} className={s.engine}>
             <div className={s.span__block} >
                 <span>{engine.type}</span>
@@ -66,7 +67,10 @@ const AircraftFile = () => {
             </div>
         </div>
 
+
     ))
+
+
 
     const arr = aircraft.limits;
 
@@ -138,9 +142,10 @@ const AircraftFile = () => {
     }, [])
     return (
         <div className={s.aircraftFile} >
-            <h1 className={s.aircraftFile__header} >AIRCRAFT DATA SHEET {aircraft.msn}</h1>
+
             <div className={s.aircraftFile__container} >
                 <div ref={componentRef} className={s.info__container}>
+                    <h1 className={s.aircraftFile__header} >AIRCRAFT DATA SHEET {aircraft.msn}</h1>
                     <div className={s.info}>
                         <div className={s.data__section}>
                             <div className={s.data__section__block} >
@@ -310,37 +315,38 @@ const AircraftFile = () => {
                             </div>
                             <div className={s.engines__section__wrap}>
                                 {engines()}
+                                {aircraft.apu && <div className={classNames(s.apu)}>
+                                    <div className={s.span__block} >
+                                        <span>{apu.type ? apu.type : 'N/A'}</span>
+                                    </div>
+                                    <div className={s.span__block} >
+                                        <span>{apu.manuf ? apu.manuf : 'N/A'}</span>
+                                    </div>
+                                    <div className={s.span__block} >
+                                        <span>APU</span>
+                                    </div>
+                                    <div className={s.span__block} >
+                                        <span>{apu.msn ? apu.msn : 'N/A'}</span>
+                                    </div>
+                                    <div className={s.span__block} >
+                                        <span>{apu.tsn ? apu.tsn : 'N/A'}</span>
+                                    </div>
+                                    <div className={s.span__block} >
+                                        <span>{apu.csn ? apu.csn : 'N/A'}</span>
+                                    </div>
+                                    <div className={s.span__block} >
+                                        <span>{apu.lastOverhaulDate ? apu.lastOverhaulDate : 'N/A'}</span>
+                                    </div>
+                                    <div className={s.span__block} >
+                                        <span>{apu.tsn ? subtractFH(apu.tsn, apu.tsnAtLastOverhaul) : 'N/A'}</span>
+                                    </div>
+                                    <div className={s.span__block} >
+                                        <span>{apu.csn ? subtractFC(apu.csn, apu.csnAtLastOverhaul) : 'N/A'}</span>
+                                    </div>
+                                </div>}
                             </div>
 
-                            {/* {aircraft.apu && <div className={classNames(s.apu)}>
-                                <div className={s.span__block} >
-                                    <span>{apu.type ? apu.type : 'N/A'}</span>
-                                </div>
-                                <div className={s.span__block} >
-                                    <span>{apu.manuf ? apu.manuf : 'N/A'}</span>
-                                </div>
-                                <div className={s.span__block} >
-                                    <span>APU</span>
-                                </div>
-                                <div className={s.span__block} >
-                                    <span>{apu.msn ? apu.msn : 'N/A'}</span>
-                                </div>
-                                <div className={s.span__block} >
-                                    <span>{apu.tsn ? apu.tsn : 'N/A'}</span>
-                                </div>
-                                <div className={s.span__block} >
-                                    <span>{apu.csn ? apu.csn : 'N/A'}</span>
-                                </div>
-                                <div className={s.span__block} >
-                                    <span>{apu.lastOverhaulDate ? apu.lastOverhaulDate : 'N/A'}</span>
-                                </div>
-                                <div className={s.span__block} >
-                                    <span>{apu.tsn ? subtractFH(apu.tsn, apu.tsnAtLastOverhaul) : 'N/A'}</span>
-                                </div>
-                                <div className={s.span__block} >
-                                    <span>{apu.csn ? subtractFC(apu.csn, apu.csnAtLastOverhaul) : 'N/A'}</span>
-                                </div>
-                            </div>} */}
+
                         </div>
 
                         {/* <div className={s.limits__section}>
@@ -420,7 +426,7 @@ const AircraftFile = () => {
                                     <label>Remaining FC:</label>
                                 </div>
                             </div> */}
-                            {/* <div className={s.gears__section__wrap}>
+                        {/* <div className={s.gears__section__wrap}>
                                 {gears()}
                             </div>
                         </div> */}

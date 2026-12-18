@@ -1,4 +1,4 @@
-import { IEngine } from "../types/types";
+import { EcmDataType, IEngine, SGEField, SGEFieldType, SGERecord, SGEValue } from "../types/types";
 
 export const sortEngines = (enginesArr: IEngine[]) => {
     const engines = [...enginesArr];
@@ -129,4 +129,133 @@ const cutData = (str: string | undefined | null) => {
     if (str.length <= 5) return str;
     const cutStr = str.slice(str.length - 3, str.length)
     return `...${cutStr}`;
+}
+
+
+
+export function parseSGE(content: string): string[][] {
+    const lines: string[] = content
+        .replace(/^\uFEFF/, "")
+        .split(/\r?\n/)
+        .map((line: string) => line.trim())
+        .filter(Boolean);
+
+
+    // Определяем разделитель
+    const delimiterLine = lines.find((line: string) =>
+        line.startsWith("DELIMITER")
+    );
+
+    const delimiter: string = delimiterLine
+        ? delimiterLine.split("=")[1]?.trim() || "#"
+        : "#";
+
+    // Ищем FORMAT
+    const formatIndex: number = lines.indexOf("*FORMAT");
+
+    if (formatIndex === -1) {
+        throw new Error("SGE: секция FORMAT не найдена");
+    }
+
+    const formatLine: string | undefined =
+        lines[formatIndex + 1];
+
+    if (!formatLine || formatLine.startsWith("*")) {
+        throw new Error("SGE: описание полей отсутствует");
+    }
+
+    const formatParts: string[] = formatLine.split(delimiter);
+
+    if (formatParts.length % 2 !== 0) {
+        throw new Error("SGE: некорректная структура FORMAT");
+    }
+
+    const fields: SGEField[] = [];
+
+    for (let i = 0; i < formatParts.length; i += 2) {
+        const name = formatParts[i];
+        const type = formatParts[i + 1];
+
+        if (type !== "A" && type !== "I") {
+            throw new Error(`SGE: неизвестный тип поля ${type}`);
+        }
+
+        fields.push({
+            name,
+            type: type as SGEFieldType,
+        });
+    }
+
+    // Извлекаем VALUES
+    const records: string[][] = [];
+
+    for (let i = 0; i < lines.length; i++) {
+        if (lines[i] !== "*VALUES") continue;
+
+        const valueLine = lines[i + 1];
+
+        if (!valueLine || valueLine.startsWith("*")) {
+            throw new Error(
+                `SGE: отсутствуют значения после VALUES`
+            );
+        }
+
+        const values: string[] = valueLine.split(delimiter);
+
+
+
+        if (values.length !== fields.length) {
+            throw new Error(
+                `SGE: ожидалось ${fields.length} значений, ` +
+                `получено ${values.length}`
+            );
+        }
+
+        records.push(values);
+
+
+        //     const record: Record<string, SGEValue> = {};
+
+        //     fields.forEach((field: SGEField, index: number) => {
+        //         const rawValue: string = values[index].trim();
+
+        //         let parsedValue: SGEValue;
+
+        //         if (field.type === "I") {
+        //             if (rawValue === "") {
+        //                 parsedValue = null;
+        //             } else {
+        //                 const numericValue = Number(rawValue);
+
+        //                 if (!Number.isFinite(numericValue)) {
+        //                     throw new Error(
+        //                         `SGE: некорректное число в поле ${field.name}`
+        //                     );
+        //                 }
+
+        //                 parsedValue = numericValue;
+        //             }
+        //         } else {
+        //             parsedValue = rawValue;
+        //         }
+
+        //         record[field.name] = parsedValue;
+        //     });
+
+        //     if (
+        //         typeof record.AIRID !== "string" ||
+        //         typeof record.FPHASE !== "string" ||
+        //         typeof record.FDATE !== "string"
+        //     ) {
+        //         throw new Error(
+        //             "SGE: отсутствуют обязательные строковые поля"
+        //         );
+        //     }
+
+        //     records.push(record as SGERecord);
+        // }
+    }
+    console.log(records)
+
+    return records;
 }

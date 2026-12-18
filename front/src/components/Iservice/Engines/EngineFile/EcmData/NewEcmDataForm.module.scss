@@ -9,50 +9,13 @@
     text-align: center;
 }
 
-.inputs {
+.loader {
     margin-top: 50px;
     display: flex;
     gap: 20px;
     flex-wrap: wrap;
     justify-content: center;
 }
-
-.inputs__section {
-    width: 100%;
-    position: relative;
-    padding: 50px 20px 20px;
-    margin-bottom: 20px;
-    box-shadow: $box_shadow;
-    flex-wrap: wrap;
-    row-gap: 20px;
-
-    .inputs__section__header {
-        margin: 0;
-        padding: 0;
-        position: absolute;
-        left: 20px;
-        top: 10px;
-        color: rgb(128, 128, 128, 0.7);
-        width: calc(100% - 40px);
-        font-size: 14px;
-        font-weight: 400;
-    }
-}
-
-.inputs__block {
-    position: relative;
-
-    label {
-        margin-left: 20px;
-        font-family: Manrope;
-        color: #1c3d5b;
-
-        span {
-            color: red;
-        }
-    }
-}
-
 
 
 .newEngineForm__message {
@@ -72,13 +35,46 @@
     transform: scaleX(1);
 }
 
+
+
 .enter-active {
     animation: scale 0.5s forwards;
 }
 
 .btns {
-    margin: 40px auto;
+    margin: 50px 0;
     width: 300px;
     display: flex;
     justify-content: space-between;
+}
+
+.button__container {
+    display: inline;
+    margin-left: 50px;
+}
+
+.data__container {
+    margin: 50px 0;
+    display: flex;
+}
+
+.title {
+    width: 200px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #000000;
+    padding: 2px;
+    color: black;
+    font-size: 14px;
+    font-weight: 600;
+    gap: 5px;
+
+}
+
+.title.value {
+    width: 200px;
+    color: black;
+    background-color: white;
+    align-items: center;
 }

@@ -7,13 +7,13 @@
 .aircraftFile__header {
     @include blue_text(26px);
     text-align: center;
-
+    margin-bottom: 20px;
 }
 
 .aircraftFile__container {
     margin-top: 30px;
     display: grid;
-    grid-template-columns: 1fr 150px;
+    grid-template-columns: 860px 150px;
     gap: 20px;
 }
 

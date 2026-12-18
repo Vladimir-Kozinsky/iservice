@@ -1,7 +1,6 @@
 @import "../../../../../sass/main.scss";
 
 .section {
-    width: 733px;
     @include section();
     flex-direction: column;
     row-gap: 20px;

@@ -364,3 +364,25 @@ export interface IGetEcmDataDto {
     to?: string;
 }
 
+export type SGEFieldType = "A" | "I";
+
+export interface SGEField {
+  name: string;
+  type: SGEFieldType;
+}
+
+export type SGEValue = string | number | null;
+
+export interface SGERecord {
+  AIRID: string;
+  FPHASE: string;
+  FDATE: string;
+
+  [key: string]: SGEValue;
+}
+
+// export interface SGEParseResult {
+//   fields: SGEField[];
+//   records: SGERecord[];
+//   totalRecords: number;
+// }
