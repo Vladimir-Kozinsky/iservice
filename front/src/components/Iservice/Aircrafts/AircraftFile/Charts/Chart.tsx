@@ -22,7 +22,6 @@ const Chart: React.FC = () => {
     const [searchParam, setSearchParam] = useState({ from: '', to: '' });
     const [isLoader, setIsLoader] = useState<boolean | undefined>(false);
 
-    console.log(new Date('01-Dec-2026 05:05:50'))
     const options = [
         { value: 30, label: '30 days' },
         { value: 60, label: '60 days' },
@@ -102,18 +101,29 @@ const Chart: React.FC = () => {
                             <div className={s.value__wrap}>
                                 <label>From</label>
                                 <Field type='date' id='from' name='from'
-                                    placeholder='' error={errors.from} as={Input} />
+                                    style={{
+                                        'border-radius': '0px',
+                                        border: '0.5px solid #cccccc'
+                                    }}
+                                    placeholder='' error={errors.from} as={Input}
+                                    touched={() => { if (values.from && values.to) return dispatch(getEcmData({ engines: aircraft.engines, from: values.from, to: values.to, range: selectOption })) }}
+                                />
                             </div>
                             <div className={s.value__wrap}>
                                 <label>To</label>
                                 <Field type='date' id='to' name='to'
-                                    placeholder='' error={errors.from} as={Input} />
+                                    style={{
+                                        'border-radius': '0px',
+                                        border: '0.5px solid #cccccc'
+                                    }}
+                                    placeholder='' error={errors.from} as={Input}
+                                    touched={() => { if (values.from && values.to) return dispatch(getEcmData({ engines: aircraft.engines, from: values.from, to: values.to, range: selectOption })) }} />
                             </div>
-                            <Button text="Search" color="white" btnType="submit" />
+                            {/* <Button text="Search" color="white" btnType="submit" /> */}
                         </Form>
                     )}
                 </Formik>
-                <FormSelect options={options} onChange={() => 'dispatch()'}
+                <FormSelect options={options} onChange={() => dispatch(getEcmData({ engines: aircraft.engines, range: selectOption }))}
                     customStyles={''} error={'failue'} setSelectedOption={setSelectOptions} defaultValue={{ value: 365, label: '60 days' }} errorMessage={'error'} />
             </div>
 
