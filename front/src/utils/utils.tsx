@@ -124,12 +124,23 @@ export const cutText = (maxLetterNum: number, text: string) => {
 
 
 
-const cutData = (str: string | undefined | null) => {
-    if (!str) return 'N/A'
-    if (str.length <= 5) return str;
-    const cutStr = str.slice(str.length - 3, str.length)
-    return `...${cutStr}`;
-}
+// export const cutData = (str: string | undefined | null) => {
+//     if (!str) return 'N/A'
+//     if (str.length <= 5) return str;
+//     const cutStr = str.slice(str.length - 3, str.length)
+//     return `...${cutStr}`;
+// }
+
+export const calculateDays = (data: [string, number][]): number => {
+    if (!data.length) return 0;
+
+    const dates = data.map(item => new Date(item[0]).getTime());
+
+    const minDate = Math.min(...dates);
+    const maxDate = Math.max(...dates);
+
+    return Math.ceil((maxDate - minDate) / (1000 * 60 * 60 * 24));
+};
 
 
 
