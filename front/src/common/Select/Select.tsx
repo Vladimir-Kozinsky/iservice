@@ -26,7 +26,7 @@ interface IOption {
 
 type SelectProps = {
     options: IOption[];
-    onChange: () => void;
+    onChange: (value?: any) => void;
     customStyles: any;
     error: string | undefined;
     setSelectedOption: (selectedOption: number) => void

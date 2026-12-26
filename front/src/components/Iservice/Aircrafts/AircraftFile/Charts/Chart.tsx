@@ -10,7 +10,9 @@ import { Field, Form, Formik, FormikHelpers } from "formik";
 import Input from "../../../../../common/inputs/Input";
 import Button from "../../../../../common/buttons/Button";
 import { getEcmData } from "../../../../../store/reducers/aircraftReducer/aircraftReducer";
-import { movingAverage } from "../../../../../utils/utils";
+import { calculateDays, movingAverage } from "../../../../../utils/utils";
+
+
 
 
 
@@ -37,7 +39,7 @@ const Chart: React.FC = () => {
             engines: aircraft.engines,
             range: selectOption
         }));
-    }, [])
+    }, [selectOption])
 
 
     return (
@@ -90,7 +92,8 @@ const Chart: React.FC = () => {
                                 setSearchParam({ from: values.from, to: values.to });
                             }
                             setIsLoader(true);
-                            await dispatch(getEcmData({ engines: aircraft.engines, from: values.from, to: values.to, range: selectOption }));
+                            console.log({ engines: aircraft.engines, from: values.from, to: values.to, range: selectOption })
+                            // await dispatch(getEcmData({ engines: aircraft.engines, from: values.from, to: values.to, range: selectOption }));
                             setIsLoader(false);
                         })()
 
@@ -149,12 +152,15 @@ const Chart: React.FC = () => {
                         </Form>
                     )}
                 </Formik>
-                <FormSelect options={options} onChange={() => dispatch(getEcmData({ engines: aircraft.engines, range: selectOption }))}
-                    customStyles={''} error={'failue'} setSelectedOption={setSelectOptions} defaultValue={{ value: 365, label: '60 days' }} errorMessage={'error'} />
+                <FormSelect options={options} onChange={(value: { lanel: string, value: number }) =>
+                    dispatch(getEcmData({ engines: aircraft.engines, range: value.value }))
+                }
+
+                    customStyles={''} error={'failue'} setSelectedOption={setSelectOptions} defaultValue={{ value: 60, label: '60 days' }} errorMessage={'error'} />
             </div>
 
             {(ecm?.eng1 || ecm?.eng2) && <EgtTakeOff eng1={ecm?.eng1} eng2={ecm?.eng2} engines={installedEngines} />}
-           
+
             {(ecm?.eng1 || ecm?.eng2) && <EgtTakeOffMargin eng1={ecm?.eng1} eng2={ecm?.eng2} engines={installedEngines} />}
             {(ecm?.eng1 || ecm?.eng2) && <EgtTakeOffHotDayMargin eng1={ecm?.eng1} eng2={ecm?.eng2} engines={installedEngines} />}
             {(ecm?.eng1 || ecm?.eng2) && <EgtCruise eng1={ecm?.eng1} eng2={ecm?.eng2} engines={installedEngines} />}
@@ -195,6 +201,11 @@ export const EgtTakeOff: React.FC<ChartPropsType> = ({ eng1, eng2, engines }) =>
     const min = Math.min(...egt);
     const max = Math.max(...egt);
 
+    let chartInfo: string = '';
+
+    if (data1.length && data1[0][0].length) {
+        chartInfo = `${data1[0][0].slice(0, 11)} -${data1[data1.length - 1][0].slice(0, 11)} (${calculateDays(data1)} Days) | ${data1.length} DATA POINTS`
+    }
 
     const option = {
         xAxis: {
@@ -246,13 +257,14 @@ export const EgtTakeOff: React.FC<ChartPropsType> = ({ eng1, eng2, engines }) =>
             left: 20,
             right: 20,
             top: 30,
-            bottom: 90
+            bottom: 110
         },
 
     };
     return (
         <div className={s.chart__wrapper}>
             <h3 className={s.chart__title}>Plot 1</h3>
+            <span className={s.chart_info}>{chartInfo}</span>
             <ReactECharts option={option} className={s.chart} style={{ height: 300 }} />
             <div><span>Y1 - Exhaust Gas Temperature | TAKEOFF | Raw</span></div>
             <div>
@@ -279,6 +291,12 @@ export const EgtTakeOffMargin: React.FC<ChartPropsType> = ({ eng1, eng2, engines
 
     const min = Math.min(...egt);
     const max = Math.max(...egt);
+
+    let chartInfo: string = '';
+
+    if (data1.length && data1[0][0].length) {
+        chartInfo = `${data1[0][0].slice(0, 11)} -${data1[data1.length - 1][0].slice(0, 11)} (${calculateDays(data1)} Days) | ${data1.length} DATA POINTS`
+    }
 
 
     const option = {
@@ -354,7 +372,8 @@ export const EgtTakeOffMargin: React.FC<ChartPropsType> = ({ eng1, eng2, engines
         dataZoom: [
             {
                 type: 'slider',
-                xAxisIndex: 0
+                xAxisIndex: 0,
+
             },
             {
                 type: 'inside',
@@ -365,13 +384,14 @@ export const EgtTakeOffMargin: React.FC<ChartPropsType> = ({ eng1, eng2, engines
             left: 20,
             right: 20,
             top: 30,
-            bottom: 90
+            bottom: 110
         },
 
     };
     return (
         <div className={s.chart__wrapper}>
             <h3 className={s.chart__title}>Plot 2</h3>
+            <span className={s.chart_info}>{chartInfo}</span>
             <ReactECharts option={option} className={s.chart} style={{ height: 300 }} />
             <div><span>Y1 - EGT Margin | TAKEOFF | Raw</span></div>
             <div>
@@ -404,6 +424,11 @@ export const EgtTakeOffHotDayMargin: React.FC<ChartPropsType> = ({ eng1, eng2, e
     const min = Math.min(...egt);
     const max = Math.max(...egt);
 
+    let chartInfo: string = '';
+
+    if (data1.length && data1[0][0].length) {
+        chartInfo = `${data1[0][0].slice(0, 11)} -${data1[data1.length - 1][0].slice(0, 11)} (${calculateDays(data1)} Days) | ${data1.length} DATA POINTS`
+    }
 
     const option = {
         xAxis: {
@@ -489,13 +514,14 @@ export const EgtTakeOffHotDayMargin: React.FC<ChartPropsType> = ({ eng1, eng2, e
             left: 20,
             right: 20,
             top: 30,
-            bottom: 90
+            bottom: 110
         },
 
     };
     return (
         <div className={s.chart__wrapper}>
             <h3 className={s.chart__title}>Plot 3</h3>
+            <span className={s.chart_info}>{chartInfo}</span>
             <ReactECharts option={option} className={s.chart} style={{ height: 300 }} />
             <div><span>Y1 - EGT Hot Day Margin | TAKEOFF | Raw</span></div>
             <div>
@@ -528,6 +554,11 @@ export const EgtCruise: React.FC<ChartPropsType> = ({ eng1, eng2, engines }) => 
     const min = Math.min(...egt);
     const max = Math.max(...egt);
 
+    let chartInfo: string = '';
+
+    if (data1.length && data1[0][0].length) {
+        chartInfo = `${data1[0][0].slice(0, 11)} -${data1[data1.length - 1][0].slice(0, 11)} (${calculateDays(data1)} Days) | ${data1.length} DATA POINTS`
+    }
 
     const option = {
         xAxis: {
@@ -580,13 +611,14 @@ export const EgtCruise: React.FC<ChartPropsType> = ({ eng1, eng2, engines }) => 
             left: 20,
             right: 20,
             top: 30,
-            bottom: 90
+            bottom: 110
         },
 
     };
     return (
         <div className={s.chart__wrapper}>
             <h3 className={s.chart__title}>Plot 4</h3>
+            <span className={s.chart_info}>{chartInfo}</span>
             <ReactECharts option={option} className={s.chart} style={{ height: 300 }} />
             <div><span>Y1 - Exhaust Gas Temperature | CRUISE | Raw</span></div>
             <div>
@@ -613,6 +645,12 @@ export const FuelFlowTakeOff: React.FC<ChartPropsType> = ({ eng1, eng2, engines 
 
     const min = Math.min(...egt);
     const max = Math.max(...egt);
+
+    let chartInfo: string = '';
+
+    if (data1.length && data1[0][0].length) {
+        chartInfo = `${data1[0][0].slice(0, 11)} -${data1[data1.length - 1][0].slice(0, 11)} (${calculateDays(data1)} Days) | ${data1.length} DATA POINTS`
+    }
 
     const option = {
         xAxis: {
@@ -665,13 +703,14 @@ export const FuelFlowTakeOff: React.FC<ChartPropsType> = ({ eng1, eng2, engines 
             left: 20,
             right: 20,
             top: 30,
-            bottom: 90
+            bottom: 110
         },
 
     };
     return (
         <div className={s.chart__wrapper}>
             <h3 className={s.chart__title}>Plot 5</h3>
+            <span className={s.chart_info}>{chartInfo}</span>
             <ReactECharts option={option} className={s.chart} style={{ height: 300 }} />
             <div><span>Y1 - Fuel Flow | TAKEOFF | Raw</span></div>
             <div>
@@ -698,6 +737,12 @@ export const FuelFlowCruise: React.FC<ChartPropsType> = ({ eng1, eng2, engines }
 
     const min = Math.min(...egt);
     const max = Math.max(...egt);
+
+    let chartInfo: string = '';
+
+    if (data1.length && data1[0][0].length) {
+        chartInfo = `${data1[0][0].slice(0, 11)} -${data1[data1.length - 1][0].slice(0, 11)} (${calculateDays(data1)} Days) | ${data1.length} DATA POINTS`
+    }
 
     const option = {
         xAxis: {
@@ -750,13 +795,14 @@ export const FuelFlowCruise: React.FC<ChartPropsType> = ({ eng1, eng2, engines }
             left: 20,
             right: 20,
             top: 30,
-            bottom: 90
+            bottom: 110
         },
 
     };
     return (
         <div className={s.chart__wrapper}>
             <h3 className={s.chart__title}>Plot 6</h3>
+            <span className={s.chart_info}>{chartInfo}</span>
             <ReactECharts option={option} className={s.chart} style={{ height: 300 }} />
             <div><span>Y1 - Fuel Flow | CRUISE | Raw</span></div>
             <div>
@@ -794,6 +840,12 @@ export const CoreVibTakeOff: React.FC<ChartPropsType> = ({ eng1, eng2, engines }
 
     const min = Math.min(...egt);
     const max = Math.max(...egt);
+
+    let chartInfo: string = '';
+
+    if (coreVibFront1.length && coreVibFront1[0][0].length) {
+        chartInfo = `${coreVibFront1[0][0].slice(0, 11)} -${coreVibFront1[coreVibFront1.length - 1][0].slice(0, 11)} (${calculateDays(coreVibFront1)} Days) | ${coreVibFront1.length} DATA POINTS`
+    }
 
     const option = {
         xAxis: {
@@ -936,13 +988,14 @@ export const CoreVibTakeOff: React.FC<ChartPropsType> = ({ eng1, eng2, engines }
             left: 20,
             right: 20,
             top: 30,
-            bottom: 90
+            bottom: 110
         },
 
     };
     return (
         <div className={s.chart__wrapper}>
             <h3 className={s.chart__title}>Plot 7</h3>
+            <span className={s.chart_info}>{chartInfo}</span>
             <ReactECharts option={option} className={s.chart} style={{ height: 300 }} />
             <div><span>Y1 - Core Vibration Rear | TAKEOFF | Raw</span></div>
             <div>
@@ -998,6 +1051,12 @@ export const CoreVibCruise: React.FC<ChartPropsType> = ({ eng1, eng2, engines })
 
     const min = Math.min(...egt);
     const max = Math.max(...egt);
+
+    let chartInfo: string = '';
+
+    if (coreVibFront1.length && coreVibFront1[0][0].length) {
+        chartInfo = `${coreVibFront1[0][0].slice(0, 11)} -${coreVibFront1[coreVibFront1.length - 1][0].slice(0, 11)} (${calculateDays(coreVibFront1)} Days) | ${coreVibFront1.length} DATA POINTS`
+    }
 
     const option = {
         xAxis: {
@@ -1147,6 +1206,7 @@ export const CoreVibCruise: React.FC<ChartPropsType> = ({ eng1, eng2, engines })
     return (
         <div className={s.chart__wrapper}>
             <h3 className={s.chart__title}>Plot 8</h3>
+            <span className={s.chart_info}>{chartInfo}</span>
             <ReactECharts option={option} className={s.chart} style={{ height: 300 }} />
             <div><span>Y1 - Core Vibration Rear | CRUISE | Raw</span></div>
             <div>
@@ -1202,6 +1262,12 @@ export const FanVibTakeOff: React.FC<ChartPropsType> = ({ eng1, eng2, engines })
 
     const min = Math.min(...egt);
     const max = Math.max(...egt);
+
+    let chartInfo: string = '';
+
+    if (coreVibFront1.length && coreVibFront1[0][0].length) {
+        chartInfo = `${coreVibFront1[0][0].slice(0, 11)} -${coreVibFront1[coreVibFront1.length - 1][0].slice(0, 11)} (${calculateDays(coreVibFront1)} Days) | ${coreVibFront1.length} DATA POINTS`
+    }
 
     const option = {
         xAxis: {
@@ -1351,6 +1417,7 @@ export const FanVibTakeOff: React.FC<ChartPropsType> = ({ eng1, eng2, engines })
     return (
         <div className={s.chart__wrapper}>
             <h3 className={s.chart__title}>Plot 9</h3>
+            <span className={s.chart_info}>{chartInfo}</span>
             <ReactECharts option={option} className={s.chart} style={{ height: 300 }} />
             <div><span>Y1 - Fan Vibration Rear | TAKEOFF | Raw</span></div>
             <div>
@@ -1406,6 +1473,12 @@ export const FanVibCruise: React.FC<ChartPropsType> = ({ eng1, eng2, engines }) 
 
     const min = Math.min(...egt);
     const max = Math.max(...egt);
+
+    let chartInfo: string = '';
+
+    if (coreVibFront1.length && coreVibFront1[0][0].length) {
+        chartInfo = `${coreVibFront1[0][0].slice(0, 11)} -${coreVibFront1[coreVibFront1.length - 1][0].slice(0, 11)} (${calculateDays(coreVibFront1)} Days) | ${coreVibFront1.length} DATA POINTS`
+    }
 
     const option = {
         xAxis: {
@@ -1555,6 +1628,7 @@ export const FanVibCruise: React.FC<ChartPropsType> = ({ eng1, eng2, engines }) 
     return (
         <div className={s.chart__wrapper}>
             <h3 className={s.chart__title}>Plot 10</h3>
+            <span className={s.chart_info}>{chartInfo}</span>
             <ReactECharts option={option} className={s.chart} style={{ height: 300 }} />
             <div><span>Y1 - Fan Vibration Rear | CRUISE | Raw</span></div>
             <div>
