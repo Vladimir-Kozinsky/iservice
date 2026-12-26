@@ -90,7 +90,7 @@ const InstallGear: React.FC = () => {
 
     return (
         <div className={s.installGear}>
-            <h1 className={s.installGear__header} >Install APU</h1>
+            <h1 className={s.installGear__header} >Install Landing Gear</h1>
             <Formik
                 initialValues={{
                     date: '',
@@ -177,7 +177,7 @@ const InstallGear: React.FC = () => {
                                     placeholder="installation" disabled error={errors.action} as={Input} />
                             </div>
                             <div className={s.inputs__block}>
-                                <label>APU removal reason<span></span></label>
+                                <label>LG removal reason<span></span></label>
                                 <Field type="text" id="reason" name="reason"
                                     placeholder="none" error={errors.reason}
                                     disabled as={Input} />

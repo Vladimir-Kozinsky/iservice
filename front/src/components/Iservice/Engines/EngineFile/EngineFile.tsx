@@ -33,9 +33,9 @@ const EngineFile: React.FC = () => {
                     </div>
                 </div>
                 <div className={s.engineFile__container__buttons} >
-                    {/* <FileWidget text="Edit Engine" img={engineIcon} handler={() => navigate('edit')} />
+                    <FileWidget text="Edit Engine" img={engineIcon} handler={() => navigate('edit')} />
                     <FileWidget text="Print report" img={printIcon} handler={() => navigate('report')} />
-                    <FileWidget text="ADD LLP" img={timerIcon} handler={() => navigate('limit')} /> */}
+                    <FileWidget text="ADD LLP" img={timerIcon} handler={() => navigate('limit')} />
                 </div>
             </div>
             <div className={s.engineFile__buttons} >

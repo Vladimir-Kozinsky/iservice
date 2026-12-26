@@ -59,7 +59,7 @@ const Iservice: React.FC = () => {
                 {/* <Route path="aircrafts" element={<Aircrafts />} />
                     <Route path="aircrafts/new-aircraft" element={<NewAircraftForm />} />
                     <Route path="aircraft/:aircraftId" element={<AircraftFile />} />
-                    <Route path="aircraft/:aircraftId/legs" element={<Legs />} />
+                    <Route path="aircraft/:aircraftId/legs" element={<Legs />} /> 
                     <Route path="aircraft/:aircraftId/limit" element={<NewLimit />} />
                     <Route path="aircraft/:aircraftId/limit/del" element={<DelLimit />} />
                     <Route path="aircraft/:aircraftId/engine/install" element={<InstallEngine />} />

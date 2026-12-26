@@ -27,6 +27,25 @@ import AircraftFile from './components/Iservice/Aircrafts/AircraftFile/AircraftF
 import InstallEngine from './components/Iservice/Aircrafts/AircraftFile/InstallEngine/InstallEngine';
 import RemoveEngine from './components/Iservice/Aircrafts/AircraftFile/RemoveEngine/RemoveEngine';
 import Chart from './components/Iservice/Aircrafts/AircraftFile/Charts/Chart';
+import Legs from './components/Iservice/Aircrafts/Legs/Legs';
+import NewLeg from './components/Iservice/Aircrafts/Legs/NewLeg/NewLeg';
+import PrintLegs from './components/Iservice/Aircrafts/Legs/PrintLegs/PrintLegs';
+import Apus from './components/Iservice/Apus/Apus';
+import NewApuForm from './components/Iservice/Apus/NewApuForm/NewApuForm';
+import ApuFile from './components/Iservice/Apus/ApuFile/ApuFile';
+import NewApuLimit from './components/Iservice/Apus/ApuFile/NewApuLimit/NewApuLimit';
+import DelApuLimit from './components/Iservice/Apus/ApuFile/DelApuLimit/DelApuLimit';
+import Gears from './components/Iservice/Gears/Gears';
+import NewGearForm from './components/Iservice/Gears/NewGearForm/NewGearForm';
+import GearFile from './components/Iservice/Gears/GearFile/GearFile';
+import NewGearLimit from './components/Iservice/Gears/GearFile/NewGearLimit/NewGearLimit';
+import InstallApu from './components/Iservice/Aircrafts/AircraftFile/InstallApu/InstallApu';
+import RemoveApu from './components/Iservice/Aircrafts/AircraftFile/RemoveApu/RemoveApu';
+import InstallGear from './components/Iservice/Aircrafts/AircraftFile/InstallGear/InstallGear';
+import RemoveGear from './components/Iservice/Aircrafts/AircraftFile/RemoveGear/RemoveGear';
+import DelEngineLimit from './components/Iservice/Engines/EngineFile/DelEngineLimit/DelEngineLimit';
+import PrintEngineReport from './components/Iservice/Engines/EngineFile/PrintEngineReport/PrintEngineReport';
+import NewCfm56Limit from './components/Iservice/Engines/EngineFile/NewCfm56Limit/NewCfm56Limit';
 
 const App: React.FC = () => {
   let location = useLocation();
@@ -80,13 +99,37 @@ const App: React.FC = () => {
               <Route path="aircraft/:aircraftId/ecm" element={<NewEcmDataForm />} />
               <Route path="aircraft/:aircraftId" element={<AircraftFile />} />
               <Route path="aircrafts/new-aircraft" element={<NewAircraftForm />} />
+              <Route path="aircraft/:aircraftId/legs" element={<Legs />} />
+              <Route path="aircraft/:aircraftId/legs/create" element={<NewLeg />} />
+              <Route path="aircraft/:aircraftId/legs/print" element={<PrintLegs />} />
               <Route path="aircraft/:aircraftId/engine/install" element={<InstallEngine />} />
               <Route path="aircraft/:aircraftId/engine/remove" element={<RemoveEngine />} />
+              <Route path="aircraft/:aircraftId/apu/install" element={<InstallApu />} />
+              <Route path="aircraft/:aircraftId/apu/remove" element={<RemoveApu />} />
               <Route path="aircraft/:aircraftId/chart" element={<Chart />} />
+              <Route path="aircraft/:aircraftId/lg/install" element={<InstallGear />} />
+              <Route path="aircraft/:aircraftId/lg/remove" element={<RemoveGear />} />
 
               <Route path="engines" element={<Engines />} />
               <Route path="engines/new-engine" element={<NewEngineForm />} />
               <Route path="engine/:engineId" element={<EngineFile />} />
+              <Route path="engine/:engineId/limit" element={<NewCfm56Limit />} />
+              <Route path="engine/:engineId/limit/del" element={<DelEngineLimit />} />
+              <Route path="engine/:engineId/report" element={<PrintEngineReport />} />
+
+              <Route path="apus" element={<Apus />} />
+              <Route path="apus/new-apu" element={<NewApuForm />} />
+              <Route path="apu/:apuId" element={<ApuFile />} />
+              <Route path="apu/:apuId/limit" element={<NewApuLimit />} />
+              <Route path="apu/:apuId/limit/del" element={<DelApuLimit />} />
+
+
+              <Route path="gears" element={<Gears />} />
+              <Route path="gears/new-gear" element={<NewGearForm />} />
+              <Route path="gear/:gearId" element={<GearFile />} />
+              <Route path="gear/:gearId/limit" element={<NewGearLimit />} />
+
+
 
             </Route>
             <Route path="*" element={<Navigate to="/i-service" replace />} />

@@ -5,7 +5,8 @@
     display: flex;
     justify-content: space-around;
     flex-wrap: wrap;
-    row-gap: 20px
+    row-gap: 20px;
+    max-width: 1200px;
 }
 
 .section__block {
@@ -43,6 +44,7 @@
 .section__header {
     @include section__header()
 }
+
 .section__message {
     color: rgb(128, 128, 128, 0.7);
 }

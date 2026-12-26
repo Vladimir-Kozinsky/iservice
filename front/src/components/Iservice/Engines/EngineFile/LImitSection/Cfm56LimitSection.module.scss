@@ -17,7 +17,7 @@
 
 .action {
     display: flex;
-    //justify-content: space-between;
+    justify-content: space-between;
     // margin-bottom: 10px;
     // height: 40px;
     // align-items: center;
@@ -29,7 +29,6 @@
     width: 44px;
     @include blue_text(9px);
     //border: #fcba06 1px solid;
-    //background-color: #2975e7;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -55,7 +54,7 @@
 }
 
 .action__value.discr {
-    width: 100px;
+    width: 130px;
     font-size: 8px;
     justify-content: left;
 }

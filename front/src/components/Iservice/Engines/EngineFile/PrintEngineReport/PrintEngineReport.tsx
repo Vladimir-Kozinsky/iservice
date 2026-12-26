@@ -22,7 +22,7 @@ const PrintEngineReport = () => {
     const [limits, setLimits] = useState(false);
     const handlePrint = useReactToPrint({
         content: () => componentRef.current,
-      });
+    });
 
     return (
         <div className={s.report} >
@@ -33,12 +33,6 @@ const PrintEngineReport = () => {
                     <input type="checkbox" onClick={() => setEngineInfo(!engineInfo)} checked={engineInfo} />
                     <label  >Engine Info</label>
                 </div>
-
-                <div className={s.report_setting__block} >
-                    <input type="checkbox" onClick={() => setOverhaulInfo(!overhaulInfo)} />
-                    <label  >Overhaul Info</label>
-                </div>
-
                 <div className={s.report_setting__block} >
                     <input type="checkbox" onClick={() => setHistory(!history)} />
                     <label  >History</label>
@@ -46,7 +40,7 @@ const PrintEngineReport = () => {
 
                 <div className={s.report_setting__block} >
                     <input type="checkbox" onClick={() => setLimits(!limits)} />
-                    <label  >Limits</label>
+                    <label  >LLP</label>
                 </div>
 
             </div>

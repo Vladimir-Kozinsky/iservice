@@ -9,9 +9,7 @@ type LimitSectionProps = {
 
 const Cfm56LimitSection: React.FC<LimitSectionProps> = ({ engine }) => {
 
-    const discr__value = classNames(s.action__value, s.discr);
-    const pn__value = classNames(s.action__value, s.pn);
-    const sn__value = classNames(s.action__value, s.sn);
+   
 
     const CalcRemA = (csnA: string, csnB: string, csnC: string, csnLimA: string, csnLimB: string, csnLimC: string) => {
         const b = +csnB / +csnLimB;
@@ -35,9 +33,9 @@ const Cfm56LimitSection: React.FC<LimitSectionProps> = ({ engine }) => {
             {!engine.limits.length && <span className={s.section__message} >No limits set</span>}
             {engine.limits.length ? <div className={s.action}>
                 <div className={s.action__value} >IIN</div>
-                <div className={discr__value} >DESCRIPTION</div>
-                <div className={pn__value} >PART NUMBER</div>
-                <div className={sn__value} >SERIAL NUMBER</div>
+                <div className={classNames(s.action__value, s.discr)} >DESCRIPTION</div>
+                <div className={classNames(s.action__value, s.pn)} >PART NUMBER</div>
+                <div className={classNames(s.action__value, s.sn)} >SERIAL NUMBER</div>
                 <div className={s.action__value} >TT CY</div>
                 <div className={s.action_block}>
                     <div className={s.action__block__title}>
@@ -76,29 +74,32 @@ const Cfm56LimitSection: React.FC<LimitSectionProps> = ({ engine }) => {
                 return (
                     <div className={s.action}>
                         <div className={s.action__value} >{limit.section}</div>
-                        <div className={discr__value} >{limit.part}</div>
-                        <div className={pn__value} >{limit.pn}</div>
-                        <div className={sn__value} >{limit.sn}</div>
+                        <div className={classNames(s.action__value, s.discr)} >{limit.part}</div>
+                        <div className={classNames(s.action__value, s.pn)} >{limit.pn}</div>
+                        <div className={classNames(s.action__value, s.sn)} >{limit.sn}</div>
                         <div className={s.action__value} >{+limit.csnA + (+limit.csnB) + (+limit.csnC)}</div>
 
-
-                        <div className={s.action__value} >{limit.csnA}</div>
-                        <div className={s.action__value} >{limit.csnB}</div>
-                        <div className={s.action__value} >{limit.csnC}</div>
-
-
-                        <div className={s.action__value} >{limit.csnLimA}</div>
-                        <div className={s.action__value} >{limit.csnLimB}</div>
-                        <div className={s.action__value} >{limit.csnLimC}</div>
-
-                        <div className={s.action__value} >
-                            {CalcRemA(limit.csnA, limit.csnB, limit.csnC, limit.csnLimA, limit.csnLimB, limit.csnLimC)}
+                        <div className={s.action__block__value}>
+                            <div className={s.action__value} >{limit.csnA}</div>
+                            <div className={s.action__value} >{limit.csnB}</div>
+                            <div className={s.action__value} >{limit.csnC}</div>
                         </div>
-                        <div className={s.action__value} >
-                            {CalcRemB(limit.csnA, limit.csnB, limit.csnC, limit.csnLimA, limit.csnLimB, limit.csnLimC)}
+
+                        <div className={s.action__block__value}>
+                            <div className={s.action__value} >{limit.csnLimA}</div>
+                            <div className={s.action__value} >{limit.csnLimB}</div>
+                            <div className={s.action__value} >{limit.csnLimC}</div>
                         </div>
-                        <div className={s.action__value} >
-                            {CalcRemC(limit.csnA, limit.csnB, limit.csnC, limit.csnLimA, limit.csnLimB, limit.csnLimC)}
+                        <div className={s.action__block__value}>
+                            <div className={s.action__value} >
+                                {CalcRemA(limit.csnA, limit.csnB, limit.csnC, limit.csnLimA, limit.csnLimB, limit.csnLimC)}
+                            </div>
+                            <div className={s.action__value} >
+                                {CalcRemB(limit.csnA, limit.csnB, limit.csnC, limit.csnLimA, limit.csnLimB, limit.csnLimC)}
+                            </div>
+                            <div className={s.action__value} >
+                                {CalcRemC(limit.csnA, limit.csnB, limit.csnC, limit.csnLimA, limit.csnLimB, limit.csnLimC)}
+                            </div>
                         </div>
                     </div>
                 )

@@ -24,7 +24,7 @@
 .data__section {
     position: relative;
     display: flex;
-    justify-content: space-around;
+    justify-content: space-between;
     padding: 40px 20px 15px;
     margin-bottom: 10px;
     box-shadow: $box_shadow;
@@ -54,7 +54,7 @@
 .section__header.second {
     position: absolute;
     left: auto;
-    right: -5px;
+    right: 60px;
     width: 100px;
 }
 
@@ -105,11 +105,12 @@
 }
 
 .apu {
+    flex-grow: 1;
     @include blue_text();
     display: flex;
     flex-direction: column;
     gap: 5px;
-    width: 110px;
+    margin-bottom: 5px;
 
     .span__block {
         display: flex;
@@ -146,18 +147,10 @@
 }
 
 .engines__section {
-    // min-height: 40px;
-    // position: relative;
-    // display: flex;
-    // justify-content: space-between;
-    // margin-bottom: 10px;
-    // box-shadow: $box_shadow;
-    // padding: 40px 20px 15px;
 
     .engines__section__wrap {
         display: flex;
         width: 65%;
-        justify-content: space-around;
 
         .engine {
             flex-grow: 1;
@@ -265,13 +258,13 @@
 .gears__section {
     .gears__section__wrap {
         display: flex;
-        justify-content: space-around;
-        flex-grow: 1;
+        width: 65%;
+
     }
 
     .gear {
+        flex-grow: 1;
         @include blue_text();
-        width: fit-content;
         display: flex;
         flex-direction: column;
         gap: 5px;
@@ -300,6 +293,7 @@
         }
 
         .span__block {
+            width: 100%;
             display: flex;
             justify-content: center;
             font-size: 14px;
