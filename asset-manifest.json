@@ -1,29 +1,35 @@
 {
   "files": {
-    "main.css": "/iservice/static/css/main.2f19ddcf.css",
-    "main.js": "/iservice/static/js/main.8d6827b9.js",
+    "main.css": "/iservice/static/css/main.349dee44.css",
+    "main.js": "/iservice/static/js/main.d17db062.js",
     "static/js/787.71df535f.chunk.js": "/iservice/static/js/787.71df535f.chunk.js",
+    "static/media/lg.png": "/iservice/static/media/lg.03f2781be0be3271c20d.png",
+    "static/media/gear.png": "/iservice/static/media/gear.de7ba7b882da6aa85178.png",
     "static/media/logo.png": "/iservice/static/media/logo.e994407464adc23eff78.png",
+    "static/media/apu.png": "/iservice/static/media/apu.715e21205830405faa07.png",
     "static/media/engine-removal.jpg": "/iservice/static/media/engine-removal.40a3893d5b41680b879a.jpg",
     "static/media/engine-icon.png": "/iservice/static/media/engine-icon.43768d27b3c0156caee9.png",
     "static/media/fail-icon.png": "/iservice/static/media/fail-icon.f93bf84d0dfbcd123e8e.png",
     "static/media/user-avatar.png": "/iservice/static/media/user-avatar.ea74c63785acff50fea8.png",
+    "static/media/timer.jpg": "/iservice/static/media/timer.d6a6d1e24b9a8a27617f.jpg",
+    "static/media/timerDel.jpg": "/iservice/static/media/timerDel.e9c07df7d4fc2c7a4961.jpg",
     "static/media/plane-icon.png": "/iservice/static/media/plane-icon.1717e95a897335030998.png",
     "static/media/avatar.png": "/iservice/static/media/avatar.8b1a9e7c48e683f8da56.png",
     "static/media/success-icon.png": "/iservice/static/media/success-icon.6d628c437736cb54ae26.png",
     "static/media/print-icon.png": "/iservice/static/media/print-icon.b28d676acc40a535d1ca.png",
     "static/media/exel.png": "/iservice/static/media/exel.3ab8b4609834b6c7ee58.png",
     "static/media/bin.png": "/iservice/static/media/bin.7a1c5c975bd5a839a48c.png",
+    "static/media/legs-icon.png": "/iservice/static/media/legs-icon.77e18564815204334c6c.png",
     "static/media/setting_icon.png": "/iservice/static/media/setting_icon.9eec0b5e7cd4eb02833f.png",
     "static/media/arrow-down.svg": "/iservice/static/media/arrow-down.a391b5f82ff7777697763e684ab778c6.svg",
     "index.html": "/iservice/index.html",
     "static/media/getFetch.cjs": "/iservice/static/media/getFetch.40f37ddea2378391108f.cjs",
-    "main.2f19ddcf.css.map": "/iservice/static/css/main.2f19ddcf.css.map",
-    "main.8d6827b9.js.map": "/iservice/static/js/main.8d6827b9.js.map",
+    "main.349dee44.css.map": "/iservice/static/css/main.349dee44.css.map",
+    "main.d17db062.js.map": "/iservice/static/js/main.d17db062.js.map",
     "787.71df535f.chunk.js.map": "/iservice/static/js/787.71df535f.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.2f19ddcf.css",
-    "static/js/main.8d6827b9.js"
+    "static/css/main.349dee44.css",
+    "static/js/main.d17db062.js"
   ]
 }
