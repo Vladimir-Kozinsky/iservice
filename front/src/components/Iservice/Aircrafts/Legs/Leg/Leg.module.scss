@@ -4,11 +4,12 @@
     margin: 0 auto;
     padding: 5px 8px 0;
     width: calc(100% - 40px);
-    background: #d0e8ff;
+    
     margin-bottom: 5px;
     display: flex;
     flex-direction: column;
-    border-radius: 5px;
+    //border-radius: 5px;
+    border-bottom: #0a2640 1px solid; 
     height: 20px;
     overflow: hidden;
     transition: all 0.3s;
@@ -40,7 +41,7 @@
 .block__item__value,
 .block__item__title,
 .leg__data__value {
-    width: 68px;
+    width: 70px;
     color: #0a2640;
     font-size: 12px;
     font-family: "Manrope";

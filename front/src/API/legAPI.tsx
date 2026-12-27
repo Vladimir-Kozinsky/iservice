@@ -14,19 +14,24 @@ const legAPI = {
         return response;
     },
     async deleteLeg(deleteLegDto: ILeg) {
-        const response = await proxy.post('/leg/delete', deleteLegDto );
+        const response = await proxy.post('/leg/delete', deleteLegDto);
         return response;
     },
     async getLegs(getLegsDto: IGetLegsDto) {
-        const response = await proxy.get('/leg/legs', {params: getLegsDto});
+        const response = await proxy.get('/leg/legs', { params: getLegsDto });
         return response;
     },
     async getPrintLegs(getPrintLegsDto: IGetPrintLegsDto) {
-        const response = await proxy.get('/leg/legs/print', {params: getPrintLegsDto});
+        const response = await proxy.get('/leg/legs/print', { params: getPrintLegsDto });
         return response;
     },
     async getLastTenLegs(aircraft: string) {
-        const response = await proxy.get('/leg/legs/last', {params: {aircraft: aircraft}});
+        const response = await proxy.get('/leg/legs/last', { params: { aircraft: aircraft } });
+        return response;
+    },
+    async recognizeFlight(recognizeFlightDto: FormData) {
+       
+        const response = await proxy.post('/leg/recognize', recognizeFlightDto,);
         return response;
     },
 

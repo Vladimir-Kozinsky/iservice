@@ -69,6 +69,7 @@ const NewLeg = () => {
                     engines: engines,
                     gears: gears,
                     apu: '',
+                    logNumber: '',
                     depDate: '',
                     flightNumber: '',
                     from: '',

@@ -1,4 +1,4 @@
-import { IAircraft, ILeg, ILegEngine, ILegGear } from "../../../types/types";
+import { IAircraft, ILeg, ILegEngine, ILegGear, IRecognizedFlight } from "../../../types/types";
 
 export interface ILegState {
     choosedLeg: {
@@ -6,6 +6,7 @@ export interface ILegState {
         aircraft: string | null;
         engines: ILegEngine[] | null;
         apu: string | null;
+        logNumber: string | null;
         depDate: string | null;
         flightNumber: string | null;
         from: string | null;
@@ -25,6 +26,7 @@ export interface ILegState {
     currentPage: number | null;
     errorMessage: string | null;
     successMessage: string | null;
+    recognizedFlight: IRecognizedFlight | null;
 }
 
 
@@ -38,6 +40,7 @@ export interface ICreateLegDto {
     engines: ILegEngine[];
     gears: ILegGear[];
     apu: string;
+    logNumber: string;
     depDate: string;
     flightNumber: string;
     from: string;
@@ -70,3 +73,4 @@ export interface IGetLegsResponseDto {
     currentPage: number;
     legs: ILeg[];
 }
+

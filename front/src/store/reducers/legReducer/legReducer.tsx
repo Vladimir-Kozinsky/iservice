@@ -1,7 +1,7 @@
 import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit'
 import { ICreateLegDto, IGetLegsDto, IGetLegsResponseDto, IGetPrintLegsDto, ILegRejectResponse, ILegState } from './legReducerTypes';
 import legAPI from '../../../API/legAPI';
-import { ILeg } from '../../../types/types';
+import { ILeg, IRecognizedFlight } from '../../../types/types';
 import { updateFhFc } from '../aircraftReducer/aircraftReducer';
 
 const initialState: ILegState = {
@@ -10,6 +10,7 @@ const initialState: ILegState = {
         aircraft: null,
         engines: null,
         apu: null,
+        logNumber: null,
         depDate: null,
         flightNumber: null,
         from: null,
@@ -24,11 +25,12 @@ const initialState: ILegState = {
         fc: null,
     },
     legs: [],
-    printLegs:[],
+    printLegs: [],
     totalPages: null,
     currentPage: null,
     errorMessage: null,
     successMessage: null,
+    recognizedFlight: null,
 }
 
 const legSlice = createSlice({
@@ -96,10 +98,29 @@ const legSlice = createSlice({
             state.currentPage = 1;
         })
         builder.addCase(getlastTenLegs.rejected, (state: ILegState, action: PayloadAction<any>) => {
-           // state.errorMessage = action.payload.message;
+            // state.errorMessage = action.payload.message;
+        })
+
+        builder.addCase(recognizeFlight.fulfilled, (state: ILegState, action: PayloadAction<IRecognizedFlight>) => {
+            state.recognizedFlight = action.payload;
+        })
+        builder.addCase(recognizeFlight.rejected, (state: ILegState, action: PayloadAction<any>) => {
+            state.errorMessage = action.payload.message;
         })
     },
 })
+
+export const recognizeFlight = createAsyncThunk(
+    'leg/recognize',
+    async (recognizeFlightDto: FormData, thunkAPI) => {
+        try {
+            const response = await legAPI.recognizeFlight(recognizeFlightDto);
+            return response.data;
+        } catch (error: any) {
+            return thunkAPI.rejectWithValue(error.response.data as ILegRejectResponse);
+        }
+    }
+)
 
 export const createLeg = createAsyncThunk(
     'leg/create',

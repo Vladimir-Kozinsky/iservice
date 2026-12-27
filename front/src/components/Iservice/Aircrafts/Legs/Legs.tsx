@@ -62,7 +62,7 @@ const Legs: React.FC = () => {
 
     return (
         <div className={s.legs} >
-            <h1 className={s.legs__header} >Legs</h1>
+            <h1 className={s.legs__header} >Flights</h1>
             {delMess && <DeleteMessage handleBack={() => setDelMess(false)}
                 handleSubmit={deleteLegHandler}
                 header='Would you like to delete this leg?'
@@ -149,6 +149,7 @@ const Legs: React.FC = () => {
             <div className={s.legs}>
                 {totalPages ? <Pagenator totalPages={totalPages} currentPage={currentPage ? currentPage : 1} changePage={changePage} /> : null}
                 <div className={s.leg__title}>
+                    <div className={s.leg__title__value}>ATL</div>
                     <div className={s.leg__title__value}>Date</div>
                     <div className={s.leg__title__value}>Flight No</div>
                     <div className={s.leg__title__value}>From</div>
@@ -159,8 +160,8 @@ const Legs: React.FC = () => {
                     <div className={s.leg__title__value}>Landing</div>
                     <div className={s.leg__title__value}>Flight Time</div>
                     <div className={s.leg__title__value}>Block Time</div>
-                    <div className={s.leg__title__value}>TSN</div>
-                    <div className={s.leg__title__value}>CSN</div>
+                    <div className={s.leg__title__value}>Aircraft TSN</div>
+                    <div className={s.leg__title__value}>Aircraft CSN</div>
                     <button className={s.leg__btn} onClick={() => legState === "open" ? setLegState('close') : setLegState('open')} >
                         <svg xmlns="http://www.w3.org/2000/svg" width="15px" height="30px" viewBox="0 -4.5 20 20" version="1.1">
                             <g id="Page-1" stroke="none" stroke-width="1" fill-rule="evenodd">

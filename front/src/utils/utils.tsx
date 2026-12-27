@@ -298,3 +298,35 @@ export const movingAverage = (
         return [point[0], average];
     });
 };
+
+export function normalizeDate(rawDate: string): string | null {
+  const match = rawDate.trim().match(
+    /^(\d{2})\.(\d{2})\.(\d{2}|\d{4})$/,
+  );
+
+  if (!match) return null;
+
+  const [, day, month, year] = match;
+
+  const fullYear =
+    year.length === 2
+      ? 2000 + Number(year)
+      : Number(year);
+
+  const monthNumber = Number(month);
+  const dayNumber = Number(day);
+
+  const date = new Date(
+    Date.UTC(fullYear, monthNumber - 1, dayNumber),
+  );
+
+  if (
+    date.getUTCFullYear() !== fullYear ||
+    date.getUTCMonth() + 1 !== monthNumber ||
+    date.getUTCDate() !== dayNumber
+  ) {
+    return null;
+  }
+
+  return `${fullYear}-${month}-${day}`;
+}

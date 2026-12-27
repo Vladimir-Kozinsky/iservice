@@ -37,6 +37,7 @@ const Leg: React.FC<LegProps> = ({ leg, setLegDate, state }) => {
     return (
         <div key={leg._id} className={classNames(s.leg, s[active])}>
             <div className={s.leg__data} >
+                <div className={s.leg__data__value}>{leg.logNumber}</div>
                 <div className={s.leg__data__value}>{leg.depDate}</div>
                 <div className={s.leg__data__value}>{leg.flightNumber}</div>
                 <div className={s.leg__data__value}>{leg.from}</div>

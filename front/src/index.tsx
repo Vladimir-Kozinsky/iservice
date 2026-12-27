@@ -46,6 +46,7 @@ import RemoveGear from './components/Iservice/Aircrafts/AircraftFile/RemoveGear/
 import DelEngineLimit from './components/Iservice/Engines/EngineFile/DelEngineLimit/DelEngineLimit';
 import PrintEngineReport from './components/Iservice/Engines/EngineFile/PrintEngineReport/PrintEngineReport';
 import NewCfm56Limit from './components/Iservice/Engines/EngineFile/NewCfm56Limit/NewCfm56Limit';
+import NewFlight from './components/Iservice/Aircrafts/Legs/NewFlight/NewFlight';
 
 const App: React.FC = () => {
   let location = useLocation();
@@ -100,7 +101,7 @@ const App: React.FC = () => {
               <Route path="aircraft/:aircraftId" element={<AircraftFile />} />
               <Route path="aircrafts/new-aircraft" element={<NewAircraftForm />} />
               <Route path="aircraft/:aircraftId/legs" element={<Legs />} />
-              <Route path="aircraft/:aircraftId/legs/create" element={<NewLeg />} />
+              <Route path="aircraft/:aircraftId/legs/create" element={<NewFlight />} />
               <Route path="aircraft/:aircraftId/legs/print" element={<PrintLegs />} />
               <Route path="aircraft/:aircraftId/engine/install" element={<InstallEngine />} />
               <Route path="aircraft/:aircraftId/engine/remove" element={<RemoveEngine />} />

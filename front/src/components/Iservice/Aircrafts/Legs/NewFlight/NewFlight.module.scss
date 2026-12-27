@@ -1,0 +1,33 @@
+@import "../../../../../sass/main.scss";
+
+.leg {
+    @include dashboard_page();
+}
+
+.leg__header {
+    @include blue_text(26px);
+    text-align: center;
+}
+
+.leg__container {
+margin-top: 40px;
+    .inputs {
+        display: flex;
+        gap: 15px;
+        flex-wrap: wrap;
+        button {
+            margin: 20px 0 0 10px;
+        }
+    }
+
+    .btns {
+        margin: 40px auto;
+        width: 300px;
+        display: flex;
+        justify-content: space-between;
+    }
+}
+
+.input__file {
+    margin: 20px;
+}

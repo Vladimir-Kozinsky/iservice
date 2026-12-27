@@ -159,6 +159,7 @@ export interface ILeg {
     aircraft: string;
     engines: ILegEngine[];
     apu: string;
+    logNumber: string;
     depDate: string;
     flightNumber: string;
     from: string;
@@ -171,6 +172,45 @@ export interface ILeg {
     blockTime: string;
     fh: string;
     fc: string;
+}
+
+export interface IRecognizedFlight {
+    logNumber: {
+        value: string;
+        confidence: number;
+    }
+    depDate: {
+        value: string;
+        confidence: number;
+    };
+    flightNumber: {
+        value: string;
+        confidence: number;
+    };
+    from: {
+        value: string;
+        confidence: number;
+    };
+    to: {
+        value: string;
+        confidence: number;
+    };
+    blockOff: {
+        value: string;
+        confidence: number;
+    };
+    takeOff: {
+        value: string;
+        confidence: number;
+    };
+    landing: {
+        value: string;
+        confidence: number;
+    };
+    blockOn: {
+        value: string;
+        confidence: number;
+    };
 }
 
 export interface ILegEngine {
@@ -367,18 +407,18 @@ export interface IGetEcmDataDto {
 export type SGEFieldType = "A" | "I";
 
 export interface SGEField {
-  name: string;
-  type: SGEFieldType;
+    name: string;
+    type: SGEFieldType;
 }
 
 export type SGEValue = string | number | null;
 
 export interface SGERecord {
-  AIRID: string;
-  FPHASE: string;
-  FDATE: string;
+    AIRID: string;
+    FPHASE: string;
+    FDATE: string;
 
-  [key: string]: SGEValue;
+    [key: string]: SGEValue;
 }
 
 // export interface SGEParseResult {
